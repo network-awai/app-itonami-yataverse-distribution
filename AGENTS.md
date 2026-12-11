@@ -7,7 +7,7 @@ workspace placement, and preservation rules in the parent workspace AGENTS.md.
 
 Removed `.github/workflows/amu-service-evidence.yml` on 2026-11-01. It fetched
 `org-babashka-nbb` and passed its `cli.js` as `KBB_ENGINE` through
-`scripts/build-service-evidence.mjs`. A `--jvm-free` flag did not make that build
+`scripts/build-service-evidence.mts` (formerly `scripts/build-service-evidence.mjs`). A `--jvm-free` flag did not make that build
 Amu native. Do not restore this workflow, run that build as a gate, or silently
 fall back to it. The README's CI build claim describes the removed legacy path.
 

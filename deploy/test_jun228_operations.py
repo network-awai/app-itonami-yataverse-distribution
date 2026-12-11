@@ -4,6 +4,7 @@ import hashlib
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import os
 from pathlib import Path
+import shutil
 import subprocess
 import tempfile
 import threading
@@ -70,6 +71,17 @@ class ReaderBoundaries(unittest.TestCase):
         self.assertEqual(provider('p=https://example.com'), ('p', 'https://example.com'))
 
 
+def _resolve_node_bin():
+    for candidate in (
+        os.environ.get('NODE_BIN'),
+        '/opt/homebrew/opt/node@24/bin/node',
+        shutil.which('node'),
+    ):
+        if candidate and os.access(candidate, os.X_OK):
+            return candidate
+    raise RuntimeError('node binary not found')
+
+
 class RouterBoundaries(unittest.TestCase):
     def run_case(self, *, apply=False, owner='', actual='220.146.177.126',
                  after_owner='443->192.168.1.28:443', listing_exit=0):
@@ -107,7 +119,7 @@ esac
             env = dict(os.environ, PATH=str(root) + os.pathsep + os.environ['PATH'],
                        CASE_DIR=d, ACTUAL=actual, OWNER=owner, AFTER_OWNER=after_owner,
                        LIST_EXIT=str(listing_exit))
-            argv = ['/bin/sh', str(Path(__file__).with_name('renew_public_https.sh'))]
+            argv = [_resolve_node_bin(), str(Path(__file__).with_name('renew_public_https.mts'))]
             if apply:
                 argv.append('--apply')
             r = subprocess.run(argv + ['220.146.177.126'], env=env, capture_output=True)
@@ -132,15 +144,19 @@ esac
 
 class DnsHookBoundaries(unittest.TestCase):
     def test_only_matching_domain_and_challenge_release_auth(self):
-        hook = str(Path(__file__).with_name('dns01_operator_hook.sh'))
+        node = _resolve_node_bin()
+        hook = str(Path(__file__).with_name('dns01_operator_hook.mts'))
         with tempfile.TemporaryDirectory() as d:
             env = dict(os.environ, CERTBOT_DOMAIN='other.example', CERTBOT_VALIDATION='a' * 43)
-            r = subprocess.run(['/bin/sh', hook, 'auth', d], env=env)
+            r = subprocess.run([node, hook, '--execute', 'auth', d], env=env)
             self.assertEqual(r.returncode, 2)
             self.assertFalse((Path(d) / 'value').exists())
             env['CERTBOT_DOMAIN'] = 'ipfs.yataverse.com'
+            dry = subprocess.run([node, hook, 'auth', d], env=env, capture_output=True)
+            self.assertEqual(dry.returncode, 0)
+            self.assertFalse((Path(d) / 'value').exists())
             (Path(d) / 'ready').write_text('b' * 43 + '\n')
-            child = subprocess.Popen(['/bin/sh', hook, 'auth', d], env=env)
+            child = subprocess.Popen([node, hook, '--execute', 'auth', d], env=env)
             try:
                 until = time.monotonic() + 2
                 while not (Path(d) / 'value').exists() and time.monotonic() < until:
@@ -149,7 +165,7 @@ class DnsHookBoundaries(unittest.TestCase):
                 self.assertEqual((Path(d) / 'value').read_text(), 'a' * 43 + '\n')
                 (Path(d) / 'ready').write_text('a' * 43 + '\n')
                 self.assertEqual(child.wait(timeout=3), 0)
-                r = subprocess.run(['/bin/sh', hook, 'cleanup', d], env=env)
+                r = subprocess.run([node, hook, '--execute', 'cleanup', d], env=env)
                 self.assertEqual(r.returncode, 0)
                 self.assertFalse((Path(d) / 'value').exists())
                 self.assertFalse((Path(d) / 'ready').exists())

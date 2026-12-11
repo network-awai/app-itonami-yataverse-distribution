@@ -6,14 +6,14 @@ event-ID shape, bounded strings and decimal measurements, work-kind/category/
 unit mapping, signer relationships, required verifier results, and replay
 decision codes.
 
-`scripts/build-service-evidence.mjs` compiles that module with the clean Amu
+`scripts/build-service-evidence.mts` (`--execute`; defaults to `VALIDATE_ONLY` dry-run) compiles that module with the clean Amu
 revision in `amu.lock` and the clean JavaScript engine revision in
 `engine.lock`. The compiled `js-kotoba-v1` module must have no effects. Run it
 with `AMU_ROOT` and `KBB_ENGINE_ROOT` set to those exact checkouts. The
 `Amu service evidence` workflow performs this build for pull requests and main.
 
-`src/yataverse/economy/evidence-host.mjs` is the representation and platform
-adapter. `src/yataverse/economy/evidence.mjs` binds that adapter to the compiled
+`src/yataverse/economy/evidence-host.mts` is the representation and platform
+adapter. `src/yataverse/economy/evidence.mts` binds that adapter to the compiled
 core and exposes `verifyReceipt`, `admitReceipt`, and `emptyLedger`. The host
 projects parsed JSON into the scalar facts consumed by the core, calls injected
 canonicalization, digest, signature, policy, and CID verifiers, and keeps the

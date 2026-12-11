@@ -6,5 +6,8 @@ target/
 node_modules/
 out/
 dist/
+osdk/sdk/dist/
+osdk/schema-lock.json
+.agent-output/
 .shadow-cljs/
 .nbb/

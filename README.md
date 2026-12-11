@@ -45,10 +45,10 @@ The name is a family name: the serving family of `yataverse.com`
 - `yataverse.economy.evidence` — typed, host-free Amu rules for the
   domain-neutral service-evidence receipt, work-kind/measurement contracts,
   bounded fields, verification gates, and replay decisions. Build its pure
-  `js-kotoba-v1` output with `node scripts/build-service-evidence.mjs` using the
+  `js-kotoba-v1` output with `node scripts/build-service-evidence.mts --execute` using the
   revisions in `amu.lock` and `engine.lock`, then import
-  `src/yataverse/economy/evidence.mjs`. That module binds the compiled guest to
-  the thin `evidence-host.mjs` adapter, which projects JSON values, calls
+  `src/yataverse/economy/evidence.mts`. That module binds the compiled guest to
+  the thin `evidence-host.mts` adapter, which projects JSON values, calls
   injected crypto/policy/evidence providers, and stores the in-memory replay
   state. It does not mint, price, reserve, convert, transfer, or pay any token
   or credit, and it is not connected to production job, storage, or payout
@@ -59,7 +59,7 @@ The name is a family name: the serving family of `yataverse.com`
 ```sh
 AMU_ROOT=/path/to/pinned/amu \
 KBB_ENGINE_ROOT=/path/to/pinned/nbb-engine \
-node scripts/build-service-evidence.mjs
+node scripts/build-service-evidence.mts --execute
 ```
 
 The build verifies the pinned, clean compiler and engine checkouts and emits the
@@ -105,7 +105,7 @@ and Xavier. Its public name is
 The private key is not in this repository. Both nodes published the current
 HTML CID, and Xavier resolved gad's record with `--nocache`.
 
-`deploy/refresh-ipns.sh` refuses a missing or malformed CID file and a
+`deploy/refresh-ipns.mts` (`pnpm run ops:refresh-ipns`, dry-run by default; pass `--execute` to publish) refuses a missing or malformed CID file and a
 CID that is not recursively pinned on the local node. It reads the current
 record from the network (`ipfs name get` + `ipfs name inspect`) and publishes
 at that sequence + 1, refusing when the record cannot be read; see
@@ -870,7 +870,7 @@ The site refreshers do the same since 2026-10-07: they read the network record w
 
 | Refresher | xavier unit | Name |
 |---|---|---|
-| `deploy/refresh-ipns.sh` here | `yataverse-ipns-refresh` | `yataverse-apex` |
+| `deploy/refresh-ipns.mts` here | `yataverse-ipns-refresh` | `yataverse-apex` |
 | network-isekai `deploy/refresh-ipns.sh` | `isekai-ipns-refresh` | `isekai-static` |
 | cloud-itonami `ops/independent/renew_static_ipns.py` | `itonami-static-ipns-renew` (system) | `itonami-static` |
 
@@ -1639,7 +1639,7 @@ node <release>/engine/cli.js --classpath deploy:test test/block_ingest_kubo_test
   - GET of a block xavier already holds returned 200 with 571 B;
   - an unsigned PUT returned 401;
   - a PUT signed by a key not on the allowlist returned 403.
-- **The public entrance needs root.** `deploy/install-block-ingest-nginx.sh`, staged in `~/.local/share/block-ingest/nginx/`, installs:
+- **The public entrance needs root.** `deploy/install-block-ingest-nginx.mts` (`pnpm run ops:install-block-ingest-nginx`, dry-run unless `--execute`), staged in `~/.local/share/block-ingest/nginx/`, installs:
   - the rate-limit zone;
   - the ACME port-80 vhost;
   - a webroot certificate for `yataverse-blocks.220-146-170-114.sslip.io`;
@@ -1649,7 +1649,7 @@ node <release>/engine/cli.js --classpath deploy:test test/block_ingest_kubo_test
 - It listens on `0.0.0.0:18140`, and the router forwards external 18140 to it. The `xavier-block-ingest-upnp.{service,timer}` units set the forwarding over UPnP, as the xavier user, with a 1-hour lease renewed every 20 minutes. If xavier goes away, the mapping lapses.
 - The service now applies its own per-address rate limit (`--rate`, `--burst`), since nginx's limit is no longer in front of it.
 - Plain HTTP is sufficient for this protocol: writes are signed and bound to their CID, reads are CID-checked, and murakumo encrypts every part. Workers may fetch any port on a host Cloudflare does not proxy.
-- **Entrance:** `http://yataverse-blocks.220-146-170-114.sslip.io:18140`. The nginx files and `install-block-ingest-nginx.sh` remain an optional TLS front.
+- **Entrance:** `http://yataverse-blocks.220-146-170-114.sslip.io:18140`. The nginx files and `install-block-ingest-nginx.mts` remain an optional TLS front.
 
 **Heads, holds listing, and a second custodian on main-2 (2026-10-07).**
 - **Heads** (`PUT/GET /v1/heads/...`): a signer's mutable name for one of its own held blocks. This replaces R2 keys like the status page's `statement`.
@@ -1683,8 +1683,8 @@ entrance to it.
 | `deploy/xavier-public-apps.conf` | `sites-enabled/yataverse-apps`: port 443 |
 | `deploy/xavier-public-apps.map` | `/etc/nginx/yataverse-apps.map`, the allow-list |
 | `deploy/xavier-map-hash-bucket.conf` | `conf.d/00-map-hash-bucket.conf` |
-| `deploy/xavier-apps-cert-to-gad.sh` | Xavier `/etc/letsencrypt/renewal-hooks/deploy/yataverse-apps-to-gad.sh` |
-| `deploy/gad-receive-apps-cert.sh` | gad `/usr/local/sbin/receive-yataverse-apps-cert` (forced command) |
+| `deploy/xavier-apps-cert-to-gad.mts` | Xavier `/etc/letsencrypt/renewal-hooks/deploy/yataverse-apps-to-gad` (`pnpm run ops:xavier-apps-cert-to-gad -- --execute`) |
+| `deploy/gad-receive-apps-cert.mts` | gad `/usr/local/sbin/receive-yataverse-apps-cert` (forced command, `--execute`) |
 
 - **Not an open gateway.** Only names in the map are served; any other k51
   host answers 404. The map is generated from cloud-itonami's
@@ -1730,13 +1730,13 @@ own. It serves a copy of Xavier's `yataverse-apps` certificate from
 streamed root-to-root over ssh and never written on the operator machine.
 
 - **After Xavier renews**, the certificate reaches gad automatically.
-  Xavier's certbot deploy hook (`deploy/xavier-apps-cert-to-gad.sh`, installed
-  as `renewal-hooks/deploy/yataverse-apps-to-gad.sh`) sends only the
+  Xavier's certbot deploy hook (`deploy/xavier-apps-cert-to-gad.mts`, installed
+  as `renewal-hooks/deploy/yataverse-apps-to-gad`) sends only the
   `yataverse-apps` lineage. It uses a dedicated key,
   `/root/.ssh/yataverse-apps-cert-sync`, and connects to **gad's LAN address
   192.168.1.16** with strict host-key checking. On gad that key is
   `restrict,from="192.168.1.28",command="/usr/local/sbin/receive-yataverse-apps-cert"`
-  (`deploy/gad-receive-apps-cert.sh`). The receiver accepts a tar with
+  (`deploy/gad-receive-apps-cert.mts`). The receiver accepts a tar with
   exactly `fullchain.pem` and `privkey.pem`, and checks that:
   - the key matches the certificate;
   - the certificate is currently valid;
@@ -1792,8 +1792,8 @@ Installed source:
 | `deploy/kaisya-domains-http.conf` | both nodes: ACME webroot and 308 redirect |
 | `deploy/xavier-kaisya-domains.conf` | Xavier HTTPS: fixed Kubo IPNS Host |
 | `deploy/gad-kaisya-domains.conf` | gad standby HTTPS: same Host, copied TLS pair |
-| `deploy/xavier-kaisya-cert-to-gad.sh` | Xavier `/etc/letsencrypt/renewal-hooks/deploy/kaisya-domains-to-gad.sh` |
-| `deploy/gad-receive-kaisya-cert.sh` | gad `/usr/local/sbin/receive-kaisya-domains-cert` |
+| `deploy/xavier-kaisya-cert-to-gad.mts` | Xavier `/etc/letsencrypt/renewal-hooks/deploy/kaisya-domains-to-gad` (`pnpm run ops:xavier-kaisya-cert-to-gad -- --execute`) |
+| `deploy/gad-receive-kaisya-cert.mts` | gad `/usr/local/sbin/receive-kaisya-domains-cert` (`--execute`) |
 
 Xavier's `kaisya-domains` certificate has serial
 `054B148CA4FC95B393C6ACD2E96365499E07`, expiring 2027-01-07 08:33:34 UTC.
