@@ -81,7 +81,7 @@ public IP への試行元は同じ LAN の Mac。独立WANの疎通試験では�
 
 ## この変更で用意したもの
 
-- `deploy/renew_public_https.sh`: 標準はdry-run。レビュー済みWANを必須にし、
+- `deploy/renew_public_https.mts`: 標準は `VALIDATE_ONLY` dry-run。レビュー済みWANを必須にし、
   XavierのLANアドレス、既存nginx、既存ReaderのTLSと在庫identity、443所有者を確認。
   明示apply時だけ同じXavierの443 leaseを更新し、所有者を再照会する。
   他の所有者の転送削除、80/8443変更、自動的な新WAN受入れはしない。
@@ -105,7 +105,7 @@ candidate Nginx構文は既存SSLIP証明書のパスに一時置換した独立
 ```sh
 cd deploy
 PYTHONDONTWRITEBYTECODE=1 python3 -m unittest -v test_jun228_operations
-sh -n renew_public_https.sh
+pnpm run check
 ```
 
 ## 本番切替の具体案と中止条件
@@ -166,7 +166,7 @@ IPFSの[構成要素](https://docs.ipfs.tech/concepts/how-ipfs-works/)と
 ## コードと既存説明の不一致
 
 READMEのService evidence build節はPRでJVM-free buildを行うと説明するが、
-`scripts/build-service-evidence.mjs:40–57` はNBB `cli.js` を検証・起動する経路。
+`scripts/build-service-evidence.mts` (旧 `scripts/build-service-evidence.mjs:40–57`) はNBB `cli.js` を検証・起動する経路。
 共有の明示指示に従い、そのworkflow定義を削除し、新しいAGENTS.mdに失った検査を記録。
 native代替gateは未確立。README本文はowner判断のため変更していない。
 

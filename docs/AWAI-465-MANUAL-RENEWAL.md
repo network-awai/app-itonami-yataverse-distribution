@@ -147,7 +147,7 @@ Expected end: `Congratulations! Your certificate and chain have been saved at:
 /etc/letsencrypt/live/ipfs.yataverse.com/fullchain.pem`.
 
 If certbot prints nothing and just waits, the stored lineage still uses the
-operator hook from JUN-228 (`deploy/dns01_operator_hook.sh`, which waits up to
+operator hook from JUN-228 (`deploy/dns01_operator_hook.mts`, `--execute` to arm; waits up to
 300 s). In that case the value is in the `value` file inside the state directory
 named in `manual_auth_hook` (from §1.1). Publish that value as above, then
 `sudo cp <state>/value <state>/ready` within the 300 s.

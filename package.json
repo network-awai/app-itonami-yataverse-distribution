@@ -1,0 +1,38 @@
+{
+  "name": "@awai/yataverse-distribution",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.17.1",
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "scripts": {
+    "compile:ontology": "maker --input osdk/ontology.mts --output osdk/ontology.json --lockfile osdk/schema-lock.json",
+    "generate:sdk": "node osdk/generate-sdk.mts --write && pnpm run build:sdk",
+    "build:sdk": "tsc --module NodeNext --target ES2024 --strict --skipLibCheck --declaration --outDir osdk/sdk/dist osdk/sdk/index.ts",
+    "check:sdk": "node osdk/generate-sdk.mts",
+    "check:types": "pnpm run build:sdk && tsc --noEmit",
+    "test": "pnpm run build:sdk && node --test osdk/osdk.test.mts test/*.test.mts",
+    "check": "pnpm run check:sdk && pnpm run check:types && node --test osdk/osdk.test.mts test/*.test.mts",
+    "ops:dns01-hook": "node deploy/dns01_operator_hook.mts",
+    "ops:gad-receive-apps-cert": "node deploy/gad-receive-apps-cert.mts",
+    "ops:gad-receive-kaisya-cert": "node deploy/gad-receive-kaisya-cert.mts",
+    "ops:install-block-ingest-nginx": "node deploy/install-block-ingest-nginx.mts",
+    "ops:refresh-ipns": "node deploy/refresh-ipns.mts",
+    "ops:renew-public-https": "node deploy/renew_public_https.mts",
+    "ops:xavier-apps-cert-to-gad": "node deploy/xavier-apps-cert-to-gad.mts",
+    "ops:xavier-kaisya-cert-to-gad": "node deploy/xavier-kaisya-cert-to-gad.mts"
+  },
+  "dependencies": {
+    "@osdk/api": "2.95.0",
+    "@osdk/client": "2.95.0"
+  },
+  "devDependencies": {
+    "@osdk/generator": "2.95.0",
+    "@osdk/generator-converters.ontologyir": "2.95.0",
+    "@osdk/maker": "0.94.0",
+    "@types/node": "24.13.2",
+    "typescript": "5.9.3"
+  }
+}
