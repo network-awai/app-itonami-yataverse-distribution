@@ -1,6 +1,6 @@
-export { applyNginxIngestProfile } from './actions/applyNginxIngestProfile.js';
-export { recordCertificateSyncRun } from './actions/recordCertificateSyncRun.js';
-export { recordIpnsRefreshRun } from './actions/recordIpnsRefreshRun.js';
-export { recordOperationReceipt } from './actions/recordOperationReceipt.js';
-export { registerDistributionRelease } from './actions/registerDistributionRelease.js';
-export { updateDistributionReleaseStatus } from './actions/updateDistributionReleaseStatus.js';
+export { activateLakeEpoch } from './actions/activateLakeEpoch.js';
+export { createDistributionRelease } from './actions/createDistributionRelease.js';
+export { executeIpnsRefresh } from './actions/executeIpnsRefresh.js';
+export { reconcileGraphHead } from './actions/reconcileGraphHead.js';
+export { syncCertificate } from './actions/syncCertificate.js';
+export { verifyDeliveryPath } from './actions/verifyDeliveryPath.js';

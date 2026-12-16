@@ -1,1628 +1,3012 @@
 {
-  "interfaceTypes": {},
-  "sharedPropertyTypes": {},
-  "objectTypes": {
-    "DistributionRelease": {
-      "objectType": {
-        "apiName": "DistributionRelease",
-        "displayName": "Distribution Release",
-        "pluralDisplayName": "",
-        "primaryKey": "releaseId",
-        "titleProperty": "cid",
-        "icon": {
-          "type": "blueprint",
-          "color": "#2D72D2",
-          "name": "cube"
-        },
-        "status": "ACTIVE",
-        "properties": {
-          "releaseId": {
-            "displayName": "ReleaseId",
-            "rid": "ri.DistributionRelease.releaseId",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "string"
-            },
-            "typeClasses": []
-          },
-          "cid": {
-            "displayName": "Cid",
-            "rid": "ri.DistributionRelease.cid",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "string"
-            },
-            "typeClasses": []
-          },
-          "inventorySha256": {
-            "displayName": "InventorySha256",
-            "rid": "ri.DistributionRelease.inventorySha256",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "string"
-            },
-            "typeClasses": []
-          },
-          "replicationFactor": {
-            "displayName": "ReplicationFactor",
-            "rid": "ri.DistributionRelease.replicationFactor",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "integer"
-            },
-            "typeClasses": []
-          },
-          "replicaZones": {
-            "displayName": "ReplicaZones",
-            "rid": "ri.DistributionRelease.replicaZones",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "string"
-            },
-            "typeClasses": []
-          },
-          "status": {
-            "displayName": "Status",
-            "rid": "ri.DistributionRelease.status",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "string"
-            },
-            "typeClasses": []
-          },
-          "executionMode": {
-            "displayName": "ExecutionMode",
-            "rid": "ri.DistributionRelease.executionMode",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "string"
-            },
-            "typeClasses": []
-          },
-          "recordedAt": {
-            "displayName": "RecordedAt",
-            "rid": "ri.DistributionRelease.recordedAt",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "timestamp"
-            },
-            "typeClasses": []
-          }
-        },
-        "rid": "ri.DistributionRelease",
-        "aliases": [],
-        "datasources": []
-      },
-      "implementsInterfaces": [],
-      "implementsInterfaces2": {},
-      "sharedPropertyTypeMapping": {},
-      "linkTypes": [
+  "actionTypes": {
+    "activate-lake-epoch": {
+      "apiName": "activate-lake-epoch",
+      "description": "Activates a new lake epoch, computing delta blocks and inventory hash.",
+      "displayName": "Activate Lake Epoch",
+      "operations": [
         {
-          "linkTypeRid": "ri.DistributionRelease.release-ipns-refresh-runs.IpnsRefreshRun",
-          "status": "ACTIVE",
-          "cardinality": "MANY",
-          "apiName": "ipnsRefreshRuns",
-          "displayName": "IpnsRefreshRuns",
-          "objectTypeApiName": "IpnsRefreshRun"
+          "objectTypeApiName": "LakeEpoch",
+          "type": "createObject"
         }
-      ]
-    },
-    "IpnsRefreshRun": {
-      "objectType": {
-        "apiName": "IpnsRefreshRun",
-        "displayName": "IPNS Refresh Run",
-        "pluralDisplayName": "",
-        "primaryKey": "runId",
-        "titleProperty": "ipnsName",
-        "icon": {
-          "type": "blueprint",
-          "color": "#2D72D2",
-          "name": "cube"
+      ],
+      "parameters": {
+        "activatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ActivatedAt",
+          "required": false,
+          "typeClasses": []
         },
-        "status": "ACTIVE",
-        "properties": {
-          "runId": {
-            "displayName": "RunId",
-            "rid": "ri.IpnsRefreshRun.runId",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "string"
-            },
-            "typeClasses": []
+        "blockCount": {
+          "dataType": {
+            "type": "integer"
           },
-          "releaseId": {
-            "displayName": "ReleaseId",
-            "rid": "ri.IpnsRefreshRun.releaseId",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "string"
-            },
-            "typeClasses": []
+          "description": "",
+          "displayName": "BlockCount",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
           },
-          "ipnsName": {
-            "displayName": "IpnsName",
-            "rid": "ri.IpnsRefreshRun.ipnsName",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "string"
-            },
-            "typeClasses": []
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
           },
-          "keyName": {
-            "displayName": "KeyName",
-            "rid": "ri.IpnsRefreshRun.keyName",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "string"
-            },
-            "typeClasses": []
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "deltaBlocks": {
+          "dataType": {
+            "type": "integer"
           },
-          "cid": {
-            "displayName": "Cid",
-            "rid": "ri.IpnsRefreshRun.cid",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "string"
-            },
-            "typeClasses": []
+          "description": "",
+          "displayName": "DeltaBlocks",
+          "required": false,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
           },
-          "networkSequence": {
-            "displayName": "NetworkSequence",
-            "rid": "ri.IpnsRefreshRun.networkSequence",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "integer"
-            },
-            "typeClasses": []
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "epochId": {
+          "dataType": {
+            "type": "string"
           },
-          "publishedSequence": {
-            "displayName": "PublishedSequence",
-            "rid": "ri.IpnsRefreshRun.publishedSequence",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "integer"
-            },
-            "typeClasses": []
+          "description": "",
+          "displayName": "EpochId",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
           },
-          "resolvedTarget": {
-            "displayName": "ResolvedTarget",
-            "rid": "ri.IpnsRefreshRun.resolvedTarget",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "string"
-            },
-            "typeClasses": []
-          },
-          "executionMode": {
-            "displayName": "ExecutionMode",
-            "rid": "ri.IpnsRefreshRun.executionMode",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "string"
-            },
-            "typeClasses": []
-          },
-          "outcome": {
-            "displayName": "Outcome",
-            "rid": "ri.IpnsRefreshRun.outcome",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "string"
-            },
-            "typeClasses": []
-          },
-          "executedAt": {
-            "displayName": "ExecutedAt",
-            "rid": "ri.IpnsRefreshRun.executedAt",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "timestamp"
-            },
-            "typeClasses": []
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
           }
         },
-        "rid": "ri.IpnsRefreshRun",
-        "aliases": [],
-        "datasources": []
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "inventoryHash": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "InventoryHash",
+          "required": true,
+          "typeClasses": []
+        },
+        "manifestPath": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ManifestPath",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
       },
-      "implementsInterfaces": [],
-      "implementsInterfaces2": {},
-      "sharedPropertyTypeMapping": {},
-      "linkTypes": [
+      "rid": "ri.action.activate-lake-epoch",
+      "status": "ACTIVE"
+    },
+    "create-distribution-release": {
+      "apiName": "create-distribution-release",
+      "description": "Creates a new distribution release for a given CID with replica zone planning.",
+      "displayName": "Create Distribution Release",
+      "operations": [
         {
-          "linkTypeRid": "ri.DistributionRelease.release-ipns-refresh-runs.IpnsRefreshRun",
-          "status": "ACTIVE",
-          "apiName": "release",
-          "displayName": "Release",
           "objectTypeApiName": "DistributionRelease",
-          "cardinality": "ONE",
-          "foreignKeyPropertyApiName": "releaseId"
+          "type": "createObject"
         }
-      ]
-    },
-    "CertificateSyncRun": {
-      "objectType": {
-        "apiName": "CertificateSyncRun",
-        "displayName": "Certificate Sync Run",
-        "pluralDisplayName": "",
-        "primaryKey": "syncId",
-        "titleProperty": "lineage",
-        "icon": {
-          "type": "blueprint",
-          "color": "#2D72D2",
-          "name": "cube"
+      ],
+      "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
         },
-        "status": "ACTIVE",
+        "cid": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Cid",
+          "required": true,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "epochId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EpochId",
+          "required": false,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "inventorySha256": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "InventorySha256",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "recordedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "RecordedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "releaseId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ReleaseId",
+          "required": true,
+          "typeClasses": []
+        },
+        "replicaZones": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ReplicaZones",
+          "required": false,
+          "typeClasses": []
+        },
+        "replicationFactor": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "ReplicationFactor",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "status": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Status",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.create-distribution-release",
+      "status": "ACTIVE"
+    },
+    "execute-ipns-refresh": {
+      "apiName": "execute-ipns-refresh",
+      "description": "Triggers an IPNS record refresh for the specified key and updates the run outcome.",
+      "displayName": "Execute IPNS Refresh",
+      "operations": [
+        {
+          "objectTypeApiName": "IpnsRefreshRun",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "cid": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Cid",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "ipnsName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "IpnsName",
+          "required": true,
+          "typeClasses": []
+        },
+        "keyName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "KeyName",
+          "required": true,
+          "typeClasses": []
+        },
+        "networkSequence": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "NetworkSequence",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "publishedSequence": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "PublishedSequence",
+          "required": false,
+          "typeClasses": []
+        },
+        "releaseId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ReleaseId",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "runId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RunId",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.execute-ipns-refresh",
+      "status": "ACTIVE"
+    },
+    "reconcile-graph-head": {
+      "apiName": "reconcile-graph-head",
+      "description": "Triggers a graph-head reconciliation between source and target nodes.",
+      "displayName": "Reconcile Graph Head",
+      "operations": [
+        {
+          "objectTypeApiName": "GraphHeadMirror",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "headCid": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "HeadCid",
+          "required": true,
+          "typeClasses": []
+        },
+        "lastSyncedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "LastSyncedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "mirrorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "MirrorId",
+          "required": true,
+          "typeClasses": []
+        },
+        "mirrorStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "MirrorStatus",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "pathId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PathId",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "sourceNode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SourceNode",
+          "required": true,
+          "typeClasses": []
+        },
+        "syncedBlocks": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "SyncedBlocks",
+          "required": false,
+          "typeClasses": []
+        },
+        "targetNode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TargetNode",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.reconcile-graph-head",
+      "status": "ACTIVE"
+    },
+    "sync-certificate": {
+      "apiName": "sync-certificate",
+      "description": "Initiates a certificate sync between source and target endpoints.",
+      "displayName": "Sync Certificate",
+      "operations": [
+        {
+          "objectTypeApiName": "CertificateSyncRun",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "certFingerprint": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CertFingerprint",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "domainPattern": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DomainPattern",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "epochId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EpochId",
+          "required": false,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "sourceEndpoint": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SourceEndpoint",
+          "required": true,
+          "typeClasses": []
+        },
+        "syncRunId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SyncRunId",
+          "required": true,
+          "typeClasses": []
+        },
+        "syncStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SyncStatus",
+          "required": false,
+          "typeClasses": []
+        },
+        "syncedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "SyncedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "targetEndpoint": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TargetEndpoint",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.sync-certificate",
+      "status": "ACTIVE"
+    },
+    "verify-delivery-path": {
+      "apiName": "verify-delivery-path",
+      "description": "Runs leaf verification on a delivery path and marks it verified or failed.",
+      "displayName": "Verify Delivery Path",
+      "operations": [
+        {
+          "objectTypeApiName": "P2pDeliveryPath",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "bridgeNode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "BridgeNode",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "cid": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Cid",
+          "required": true,
+          "typeClasses": []
+        },
+        "consumerZone": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ConsumerZone",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "deliveryLatencyMs": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "DeliveryLatencyMs",
+          "required": false,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "originZone": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OriginZone",
+          "required": true,
+          "typeClasses": []
+        },
+        "pathId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PathId",
+          "required": true,
+          "typeClasses": []
+        },
+        "releaseId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ReleaseId",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        },
+        "verified": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "Verified",
+          "required": false,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.verify-delivery-path",
+      "status": "ACTIVE"
+    }
+  },
+  "actionTypesFullMetadata": {},
+  "interfaceTypes": {
+    "gov.DomainGovernedArtifact": {
+      "allExtendsInterfaces": [],
+      "allLinks": {},
+      "allProperties": {
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
+          "dataType": {
+            "type": "boolean"
+          },
+          "displayName": "gov.egressPermitted",
+          "required": false,
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
+          "typeClasses": []
+        },
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
+          "dataType": {
+            "type": "string"
+          },
+          "displayName": "gov.executionMode",
+          "required": false,
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
+          "typeClasses": []
+        },
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
+          "dataType": {
+            "type": "string"
+          },
+          "displayName": "gov.governanceStatus",
+          "required": false,
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
+          "typeClasses": []
+        },
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
+          "dataType": {
+            "type": "string"
+          },
+          "displayName": "gov.validationDigest",
+          "required": false,
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
+          "typeClasses": []
+        }
+      },
+      "allPropertiesV2": {},
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
+      "displayName": "DomainGovernedArtifact",
+      "extendsInterfaces": [],
+      "implementedByObjectTypes": [],
+      "links": {},
+      "properties": {
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
+          "dataType": {
+            "type": "boolean"
+          },
+          "displayName": "gov.egressPermitted",
+          "required": false,
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
+          "typeClasses": []
+        },
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
+          "dataType": {
+            "type": "string"
+          },
+          "displayName": "gov.executionMode",
+          "required": false,
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
+          "typeClasses": []
+        },
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
+          "dataType": {
+            "type": "string"
+          },
+          "displayName": "gov.governanceStatus",
+          "required": false,
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
+          "typeClasses": []
+        },
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
+          "dataType": {
+            "type": "string"
+          },
+          "displayName": "gov.validationDigest",
+          "required": false,
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
+          "typeClasses": []
+        }
+      },
+      "propertiesV2": {},
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
+    }
+  },
+  "objectTypes": {
+    "CertificateSyncRun": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "gov.DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "syncingEpoch",
+          "cardinality": "ONE",
+          "displayName": "syncingEpoch",
+          "foreignKeyPropertyApiName": "epochId",
+          "linkTypeRid": "ri.LakeEpoch.epoch-syncs-certificates.CertificateSyncRun",
+          "objectTypeApiName": "LakeEpoch",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "CertificateSyncRun",
+        "datasources": [],
+        "description": "Tracks a TLS certificate synchronization event between Xavier and GAD endpoints for public apps or lake gateways.",
+        "displayName": "Certificate Sync Run",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "syncRunId",
         "properties": {
-          "syncId": {
-            "displayName": "SyncId",
-            "rid": "ri.CertificateSyncRun.syncId",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "typeClasses": []
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CertificateSyncRun.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
           },
-          "lineage": {
-            "displayName": "Lineage",
-            "rid": "ri.CertificateSyncRun.lineage",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
+          "certFingerprint": {
             "dataType": {
               "type": "string"
             },
-            "typeClasses": []
+            "displayName": "CertFingerprint",
+            "rid": "ri.CertificateSyncRun.certFingerprint",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
           },
-          "operationKind": {
-            "displayName": "OperationKind",
-            "rid": "ri.CertificateSyncRun.operationKind",
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.CertificateSyncRun.createdAt",
             "status": {
               "type": "active"
             },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "string"
-            },
-            "typeClasses": []
+            "typeClasses": [],
+            "visibility": "NORMAL"
           },
-          "sourceHost": {
-            "displayName": "SourceHost",
-            "rid": "ri.CertificateSyncRun.sourceHost",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
+          "domainPattern": {
             "dataType": {
               "type": "string"
             },
-            "typeClasses": []
+            "displayName": "DomainPattern",
+            "rid": "ri.CertificateSyncRun.domainPattern",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
           },
-          "targetHost": {
-            "displayName": "TargetHost",
-            "rid": "ri.CertificateSyncRun.targetHost",
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.CertificateSyncRun.egressPermitted",
             "status": {
               "type": "active"
             },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "string"
-            },
-            "typeClasses": []
+            "typeClasses": [],
+            "visibility": "NORMAL"
           },
-          "certNotAfter": {
-            "displayName": "CertNotAfter",
-            "rid": "ri.CertificateSyncRun.certNotAfter",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
+          "epochId": {
             "dataType": {
               "type": "string"
             },
-            "typeClasses": []
+            "displayName": "EpochId",
+            "rid": "ri.CertificateSyncRun.epochId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
           },
           "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
             "displayName": "ExecutionMode",
             "rid": "ri.CertificateSyncRun.executionMode",
             "status": {
               "type": "active"
             },
-            "visibility": "NORMAL",
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
             "dataType": {
               "type": "string"
             },
-            "typeClasses": []
-          },
-          "outcome": {
-            "displayName": "Outcome",
-            "rid": "ri.CertificateSyncRun.outcome",
+            "displayName": "GovernanceStatus",
+            "rid": "ri.CertificateSyncRun.governanceStatus",
             "status": {
               "type": "active"
             },
-            "visibility": "NORMAL",
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "typeClasses": []
-          },
-          "executedAt": {
-            "displayName": "ExecutedAt",
-            "rid": "ri.CertificateSyncRun.executedAt",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CertificateSyncRun.ontologyVerificationState",
             "status": {
               "type": "active"
             },
-            "visibility": "NORMAL",
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CertificateSyncRun.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sourceEndpoint": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SourceEndpoint",
+            "rid": "ri.CertificateSyncRun.sourceEndpoint",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "syncRunId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SyncRunId",
+            "rid": "ri.CertificateSyncRun.syncRunId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "syncStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SyncStatus",
+            "rid": "ri.CertificateSyncRun.syncStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "syncedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "typeClasses": []
+            "displayName": "SyncedAt",
+            "rid": "ri.CertificateSyncRun.syncedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "targetEndpoint": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TargetEndpoint",
+            "rid": "ri.CertificateSyncRun.targetEndpoint",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.CertificateSyncRun.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.CertificateSyncRun.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
           }
         },
         "rid": "ri.CertificateSyncRun",
-        "aliases": [],
-        "datasources": []
-      },
-      "implementsInterfaces": [],
-      "implementsInterfaces2": {},
-      "sharedPropertyTypeMapping": {},
-      "linkTypes": []
-    },
-    "NginxIngestProfile": {
-      "objectType": {
-        "apiName": "NginxIngestProfile",
-        "displayName": "Nginx Ingest Profile",
-        "pluralDisplayName": "",
-        "primaryKey": "profileId",
-        "titleProperty": "hostname",
-        "icon": {
-          "type": "blueprint",
-          "color": "#2D72D2",
-          "name": "cube"
-        },
         "status": "ACTIVE",
+        "titleProperty": "syncRunId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "DistributionRelease": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "gov.DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "refreshRuns",
+          "cardinality": "MANY",
+          "displayName": "refreshRuns",
+          "linkTypeRid": "ri.DistributionRelease.release-triggers-refresh.IpnsRefreshRun",
+          "objectTypeApiName": "IpnsRefreshRun",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "containingEpoch",
+          "cardinality": "ONE",
+          "displayName": "containingEpoch",
+          "foreignKeyPropertyApiName": "epochId",
+          "linkTypeRid": "ri.LakeEpoch.epoch-contains-release.DistributionRelease",
+          "objectTypeApiName": "LakeEpoch",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "deliveryPaths",
+          "cardinality": "MANY",
+          "displayName": "deliveryPaths",
+          "linkTypeRid": "ri.DistributionRelease.release-defines-path.P2pDeliveryPath",
+          "objectTypeApiName": "P2pDeliveryPath",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.yataverse-distribution-to-repository-anchor.DistributionRelease",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.yataverse-distribution-to-canonical-parent.DistributionRelease",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "DistributionRelease",
+        "datasources": [],
+        "description": "A planned replication release for a CID across geo-zones, carrying inventory hash and replica placement decisions.",
+        "displayName": "Distribution Release",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "releaseId",
         "properties": {
-          "profileId": {
-            "displayName": "ProfileId",
-            "rid": "ri.NginxIngestProfile.profileId",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "typeClasses": []
-          },
-          "hostname": {
-            "displayName": "Hostname",
-            "rid": "ri.NginxIngestProfile.hostname",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.DistributionRelease.canonicalTargetId",
             "status": {
               "type": "active"
             },
-            "visibility": "NORMAL",
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "cid": {
             "dataType": {
               "type": "string"
             },
-            "typeClasses": []
-          },
-          "targetNode": {
-            "displayName": "TargetNode",
-            "rid": "ri.NginxIngestProfile.targetNode",
+            "displayName": "Cid",
+            "rid": "ri.DistributionRelease.cid",
             "status": {
               "type": "active"
             },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "string"
-            },
-            "typeClasses": []
+            "typeClasses": [],
+            "visibility": "NORMAL"
           },
-          "configDir": {
-            "displayName": "ConfigDir",
-            "rid": "ri.NginxIngestProfile.configDir",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "string"
-            },
-            "typeClasses": []
-          },
-          "healthUrl": {
-            "displayName": "HealthUrl",
-            "rid": "ri.NginxIngestProfile.healthUrl",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "string"
-            },
-            "typeClasses": []
-          },
-          "tlsEnabled": {
-            "displayName": "TlsEnabled",
-            "rid": "ri.NginxIngestProfile.tlsEnabled",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "boolean"
-            },
-            "typeClasses": []
-          },
-          "executionMode": {
-            "displayName": "ExecutionMode",
-            "rid": "ri.NginxIngestProfile.executionMode",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "string"
-            },
-            "typeClasses": []
-          },
-          "status": {
-            "displayName": "Status",
-            "rid": "ri.NginxIngestProfile.status",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "string"
-            },
-            "typeClasses": []
-          },
-          "updatedAt": {
-            "displayName": "UpdatedAt",
-            "rid": "ri.NginxIngestProfile.updatedAt",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
+          "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "typeClasses": []
-          }
-        },
-        "rid": "ri.NginxIngestProfile",
-        "aliases": [],
-        "datasources": []
-      },
-      "implementsInterfaces": [],
-      "implementsInterfaces2": {},
-      "sharedPropertyTypeMapping": {},
-      "linkTypes": []
-    },
-    "OperationReceipt": {
-      "objectType": {
-        "apiName": "OperationReceipt",
-        "displayName": "Operation Receipt",
-        "pluralDisplayName": "",
-        "primaryKey": "receiptId",
-        "titleProperty": "operationType",
-        "icon": {
-          "type": "blueprint",
-          "color": "#2D72D2",
-          "name": "cube"
-        },
-        "status": "ACTIVE",
-        "properties": {
-          "receiptId": {
-            "displayName": "ReceiptId",
-            "rid": "ri.OperationReceipt.receiptId",
+            "displayName": "CreatedAt",
+            "rid": "ri.DistributionRelease.createdAt",
             "status": {
               "type": "active"
             },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "string"
-            },
-            "typeClasses": []
+            "typeClasses": [],
+            "visibility": "NORMAL"
           },
-          "operationType": {
-            "displayName": "OperationType",
-            "rid": "ri.OperationReceipt.operationType",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "string"
-            },
-            "typeClasses": []
-          },
-          "subjectId": {
-            "displayName": "SubjectId",
-            "rid": "ri.OperationReceipt.subjectId",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "string"
-            },
-            "typeClasses": []
-          },
-          "executionMode": {
-            "displayName": "ExecutionMode",
-            "rid": "ri.OperationReceipt.executionMode",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
-            "dataType": {
-              "type": "string"
-            },
-            "typeClasses": []
-          },
-          "validatedFirst": {
-            "displayName": "ValidatedFirst",
-            "rid": "ri.OperationReceipt.validatedFirst",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
+          "egressPermitted": {
             "dataType": {
               "type": "boolean"
             },
-            "typeClasses": []
-          },
-          "validationDigest": {
-            "displayName": "ValidationDigest",
-            "rid": "ri.OperationReceipt.validationDigest",
+            "displayName": "EgressPermitted",
+            "rid": "ri.DistributionRelease.egressPermitted",
             "status": {
               "type": "active"
             },
-            "visibility": "NORMAL",
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "epochId": {
             "dataType": {
               "type": "string"
             },
-            "typeClasses": []
-          },
-          "status": {
-            "displayName": "Status",
-            "rid": "ri.OperationReceipt.status",
+            "displayName": "EpochId",
+            "rid": "ri.DistributionRelease.epochId",
             "status": {
               "type": "active"
             },
-            "visibility": "NORMAL",
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
             "dataType": {
               "type": "string"
             },
-            "typeClasses": []
-          },
-          "summary": {
-            "displayName": "Summary",
-            "rid": "ri.OperationReceipt.summary",
+            "displayName": "ExecutionMode",
+            "rid": "ri.DistributionRelease.executionMode",
             "status": {
               "type": "active"
             },
-            "visibility": "NORMAL",
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
             "dataType": {
               "type": "string"
             },
-            "typeClasses": []
+            "displayName": "GovernanceStatus",
+            "rid": "ri.DistributionRelease.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "inventorySha256": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "InventorySha256",
+            "rid": "ri.DistributionRelease.inventorySha256",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.DistributionRelease.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
           },
           "recordedAt": {
-            "displayName": "RecordedAt",
-            "rid": "ri.OperationReceipt.recordedAt",
-            "status": {
-              "type": "active"
-            },
-            "visibility": "NORMAL",
             "dataType": {
               "type": "timestamp"
             },
-            "typeClasses": []
+            "displayName": "RecordedAt",
+            "rid": "ri.DistributionRelease.recordedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "releaseId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ReleaseId",
+            "rid": "ri.DistributionRelease.releaseId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "replicaZones": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ReplicaZones",
+            "rid": "ri.DistributionRelease.replicaZones",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "replicationFactor": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "ReplicationFactor",
+            "rid": "ri.DistributionRelease.replicationFactor",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.DistributionRelease.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "status": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Status",
+            "rid": "ri.DistributionRelease.status",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.DistributionRelease.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.DistributionRelease.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
           }
         },
-        "rid": "ri.OperationReceipt",
-        "aliases": [],
-        "datasources": []
+        "rid": "ri.DistributionRelease",
+        "status": "ACTIVE",
+        "titleProperty": "releaseId"
       },
+      "sharedPropertyTypeMapping": {}
+    },
+    "GraphHeadMirror": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "gov.DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "mirroredPath",
+          "cardinality": "ONE",
+          "displayName": "mirroredPath",
+          "foreignKeyPropertyApiName": "pathId",
+          "linkTypeRid": "ri.P2pDeliveryPath.path-mirrors-graph-head.GraphHeadMirror",
+          "objectTypeApiName": "P2pDeliveryPath",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "GraphHeadMirror",
+        "datasources": [],
+        "description": "Tracks a graph-head mirror operation syncing DAG head state between primary and secondary nodes.",
+        "displayName": "Graph Head Mirror",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "mirrorId",
+        "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.GraphHeadMirror.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.GraphHeadMirror.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.GraphHeadMirror.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.GraphHeadMirror.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.GraphHeadMirror.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "headCid": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "HeadCid",
+            "rid": "ri.GraphHeadMirror.headCid",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "lastSyncedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "LastSyncedAt",
+            "rid": "ri.GraphHeadMirror.lastSyncedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "mirrorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "MirrorId",
+            "rid": "ri.GraphHeadMirror.mirrorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "mirrorStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "MirrorStatus",
+            "rid": "ri.GraphHeadMirror.mirrorStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.GraphHeadMirror.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "pathId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PathId",
+            "rid": "ri.GraphHeadMirror.pathId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.GraphHeadMirror.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sourceNode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SourceNode",
+            "rid": "ri.GraphHeadMirror.sourceNode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "syncedBlocks": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "SyncedBlocks",
+            "rid": "ri.GraphHeadMirror.syncedBlocks",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "targetNode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TargetNode",
+            "rid": "ri.GraphHeadMirror.targetNode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.GraphHeadMirror.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.GraphHeadMirror.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.GraphHeadMirror",
+        "status": "ACTIVE",
+        "titleProperty": "mirrorId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "IpnsRefreshRun": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "gov.DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "triggeringRelease",
+          "cardinality": "ONE",
+          "displayName": "triggeringRelease",
+          "foreignKeyPropertyApiName": "releaseId",
+          "linkTypeRid": "ri.DistributionRelease.release-triggers-refresh.IpnsRefreshRun",
+          "objectTypeApiName": "DistributionRelease",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "IpnsRefreshRun",
+        "datasources": [],
+        "description": "A single execution of the IPNS record refresh pipeline for a named key, tracking sequence and resolution outcome.",
+        "displayName": "IPNS Refresh Run",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "runId",
+        "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.IpnsRefreshRun.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "cid": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Cid",
+            "rid": "ri.IpnsRefreshRun.cid",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.IpnsRefreshRun.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.IpnsRefreshRun.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.IpnsRefreshRun.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.IpnsRefreshRun.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ipnsName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "IpnsName",
+            "rid": "ri.IpnsRefreshRun.ipnsName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "keyName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "KeyName",
+            "rid": "ri.IpnsRefreshRun.keyName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "networkSequence": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "NetworkSequence",
+            "rid": "ri.IpnsRefreshRun.networkSequence",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.IpnsRefreshRun.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "publishedSequence": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "PublishedSequence",
+            "rid": "ri.IpnsRefreshRun.publishedSequence",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "releaseId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ReleaseId",
+            "rid": "ri.IpnsRefreshRun.releaseId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.IpnsRefreshRun.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "runId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RunId",
+            "rid": "ri.IpnsRefreshRun.runId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.IpnsRefreshRun.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.IpnsRefreshRun.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.IpnsRefreshRun",
+        "status": "ACTIVE",
+        "titleProperty": "runId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "LakeEpoch": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "gov.DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "releases",
+          "cardinality": "MANY",
+          "displayName": "releases",
+          "linkTypeRid": "ri.LakeEpoch.epoch-contains-release.DistributionRelease",
+          "objectTypeApiName": "DistributionRelease",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "certificateSyncRuns",
+          "cardinality": "MANY",
+          "displayName": "certificateSyncRuns",
+          "linkTypeRid": "ri.LakeEpoch.epoch-syncs-certificates.CertificateSyncRun",
+          "objectTypeApiName": "CertificateSyncRun",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "LakeEpoch",
+        "datasources": [],
+        "description": "A versioned epoch of the lake inventory, used for delta-read, leaf verification, and graph-head reconciliation.",
+        "displayName": "Lake Epoch",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "epochId",
+        "properties": {
+          "activatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ActivatedAt",
+            "rid": "ri.LakeEpoch.activatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "blockCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "BlockCount",
+            "rid": "ri.LakeEpoch.blockCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.LakeEpoch.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.LakeEpoch.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "deltaBlocks": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "DeltaBlocks",
+            "rid": "ri.LakeEpoch.deltaBlocks",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.LakeEpoch.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "epochId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EpochId",
+            "rid": "ri.LakeEpoch.epochId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.LakeEpoch.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.LakeEpoch.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "inventoryHash": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "InventoryHash",
+            "rid": "ri.LakeEpoch.inventoryHash",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "manifestPath": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ManifestPath",
+            "rid": "ri.LakeEpoch.manifestPath",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.LakeEpoch.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.LakeEpoch.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.LakeEpoch.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.LakeEpoch.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.LakeEpoch",
+        "status": "ACTIVE",
+        "titleProperty": "epochId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "P2pDeliveryPath": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "gov.DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "definingRelease",
+          "cardinality": "ONE",
+          "displayName": "definingRelease",
+          "foreignKeyPropertyApiName": "releaseId",
+          "linkTypeRid": "ri.DistributionRelease.release-defines-path.P2pDeliveryPath",
+          "objectTypeApiName": "DistributionRelease",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "graphHeadMirrors",
+          "cardinality": "MANY",
+          "displayName": "graphHeadMirrors",
+          "linkTypeRid": "ri.P2pDeliveryPath.path-mirrors-graph-head.GraphHeadMirror",
+          "objectTypeApiName": "GraphHeadMirror",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "P2pDeliveryPath",
+        "datasources": [],
+        "description": "End-to-end delivery path record tracking a CID from origin through gossip/bitswap bridge to consumer retrieval.",
+        "displayName": "P2P Delivery Path",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "pathId",
+        "properties": {
+          "bridgeNode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "BridgeNode",
+            "rid": "ri.P2pDeliveryPath.bridgeNode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.P2pDeliveryPath.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "cid": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Cid",
+            "rid": "ri.P2pDeliveryPath.cid",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "consumerZone": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ConsumerZone",
+            "rid": "ri.P2pDeliveryPath.consumerZone",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.P2pDeliveryPath.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "deliveryLatencyMs": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "DeliveryLatencyMs",
+            "rid": "ri.P2pDeliveryPath.deliveryLatencyMs",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.P2pDeliveryPath.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.P2pDeliveryPath.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.P2pDeliveryPath.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.P2pDeliveryPath.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "originZone": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OriginZone",
+            "rid": "ri.P2pDeliveryPath.originZone",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "pathId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PathId",
+            "rid": "ri.P2pDeliveryPath.pathId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "releaseId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ReleaseId",
+            "rid": "ri.P2pDeliveryPath.releaseId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.P2pDeliveryPath.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.P2pDeliveryPath.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.P2pDeliveryPath.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verified": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "Verified",
+            "rid": "ri.P2pDeliveryPath.verified",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.P2pDeliveryPath",
+        "status": "ACTIVE",
+        "titleProperty": "pathId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {},
-      "sharedPropertyTypeMapping": {},
-      "linkTypes": []
+      "linkTypes": [
+        {
+          "apiName": "yataverseDistributionGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "yataverseDistributionGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.yataverse-distribution-to-repository-anchor.DistributionRelease",
+          "objectTypeApiName": "DistributionRelease",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "yataverseDistributionDomainItems",
+          "cardinality": "MANY",
+          "displayName": "yataverseDistributionDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.yataverse-distribution-to-canonical-parent.DistributionRelease",
+          "objectTypeApiName": "DistributionRelease",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
+  },
+  "ontology": {
+    "apiName": "networkAwaiAppItonamiYataverseDistribution",
+    "description": "Geo-aware replication planning, p2p bridge, and delivery-path tracking for the yataverse.com bytes plane.",
+    "displayName": "Yataverse Distribution Ontology",
+    "rid": "ri.ontology.main.ontology.network-awai-app-itonami-yataverse-distribution-v1"
   },
   "queryTypes": {},
-  "actionTypes": {
-    "register-distribution-release": {
-      "rid": "ri.action.register-distribution-release",
-      "apiName": "register-distribution-release",
-      "displayName": "Register Distribution Release",
-      "description": "Register or validate a Yataverse CID distribution release plan under VALIDATE_ONLY -> VALIDATE_AND_EXECUTE semantics.",
-      "parameters": {
-        "releaseId": {
-          "displayName": "ReleaseId",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": []
-        },
-        "cid": {
-          "displayName": "Cid",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": []
-        },
-        "inventorySha256": {
-          "displayName": "InventorySha256",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": []
-        },
-        "replicationFactor": {
-          "displayName": "ReplicationFactor",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "integer"
-          },
-          "typeClasses": []
-        },
-        "replicaZones": {
-          "displayName": "ReplicaZones",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": []
-        },
-        "status": {
-          "displayName": "Status",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "type": "oneOf",
-                "options": [
-                  {
-                    "displayName": "planned",
-                    "value": "planned"
-                  },
-                  {
-                    "displayName": "verified",
-                    "value": "verified"
-                  },
-                  {
-                    "displayName": "published",
-                    "value": "published"
-                  },
-                  {
-                    "displayName": "rolled-back",
-                    "value": "rolled-back"
-                  }
-                ],
-                "otherValuesAllowed": false
-              }
-            }
-          }
-        },
-        "executionMode": {
-          "displayName": "ExecutionMode",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "type": "oneOf",
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false
-              }
-            }
-          }
-        },
-        "recordedAt": {
-          "displayName": "RecordedAt",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "timestamp"
-          },
-          "typeClasses": []
-        }
+  "sharedPropertyTypes": {
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
+      "dataType": {
+        "type": "boolean"
       },
-      "operations": [
-        {
-          "type": "createObject",
-          "objectTypeApiName": "DistributionRelease"
-        }
-      ],
-      "status": "ACTIVE"
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
+      "typeClasses": []
     },
-    "update-distribution-release-status": {
-      "rid": "ri.action.update-distribution-release-status",
-      "apiName": "update-distribution-release-status",
-      "displayName": "Update Distribution Release Status",
-      "description": "Transition a DistributionRelease status after VALIDATE_ONLY dry-run validation.",
-      "parameters": {
-        "objectToModifyParameter": {
-          "displayName": "Modify object",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "object",
-            "objectTypeApiName": "DistributionRelease",
-            "objectApiName": "DistributionRelease"
-          },
-          "typeClasses": []
-        },
-        "cid": {
-          "displayName": "Cid",
-          "description": "",
-          "required": false,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": []
-        },
-        "inventorySha256": {
-          "displayName": "InventorySha256",
-          "description": "",
-          "required": false,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": []
-        },
-        "replicationFactor": {
-          "displayName": "ReplicationFactor",
-          "description": "",
-          "required": false,
-          "dataType": {
-            "type": "integer"
-          },
-          "typeClasses": []
-        },
-        "replicaZones": {
-          "displayName": "ReplicaZones",
-          "description": "",
-          "required": false,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": []
-        },
-        "status": {
-          "displayName": "Status",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "type": "oneOf",
-                "options": [
-                  {
-                    "displayName": "planned",
-                    "value": "planned"
-                  },
-                  {
-                    "displayName": "verified",
-                    "value": "verified"
-                  },
-                  {
-                    "displayName": "published",
-                    "value": "published"
-                  },
-                  {
-                    "displayName": "rolled-back",
-                    "value": "rolled-back"
-                  }
-                ],
-                "otherValuesAllowed": false
-              }
-            }
-          }
-        },
-        "executionMode": {
-          "displayName": "ExecutionMode",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "type": "oneOf",
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false
-              }
-            }
-          }
-        },
-        "recordedAt": {
-          "displayName": "RecordedAt",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "timestamp"
-          },
-          "typeClasses": []
-        }
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
+      "dataType": {
+        "type": "string"
       },
-      "operations": [
-        {
-          "type": "modifyObject",
-          "objectTypeApiName": "DistributionRelease"
-        }
-      ],
-      "status": "ACTIVE"
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
+      "typeClasses": []
     },
-    "record-ipns-refresh-run": {
-      "rid": "ri.action.record-ipns-refresh-run",
-      "apiName": "record-ipns-refresh-run",
-      "displayName": "Record IPNS Refresh Run",
-      "description": "Record an IPNS refresh validation or sequence+1 publication run under VALIDATE_ONLY -> VALIDATE_AND_EXECUTE semantics.",
-      "parameters": {
-        "runId": {
-          "displayName": "RunId",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": []
-        },
-        "releaseId": {
-          "displayName": "ReleaseId",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": []
-        },
-        "ipnsName": {
-          "displayName": "IpnsName",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": []
-        },
-        "keyName": {
-          "displayName": "KeyName",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": []
-        },
-        "cid": {
-          "displayName": "Cid",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": []
-        },
-        "networkSequence": {
-          "displayName": "NetworkSequence",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "integer"
-          },
-          "typeClasses": []
-        },
-        "publishedSequence": {
-          "displayName": "PublishedSequence",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "integer"
-          },
-          "typeClasses": []
-        },
-        "resolvedTarget": {
-          "displayName": "ResolvedTarget",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": []
-        },
-        "executionMode": {
-          "displayName": "ExecutionMode",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "type": "oneOf",
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false
-              }
-            }
-          }
-        },
-        "outcome": {
-          "displayName": "Outcome",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "type": "oneOf",
-                "options": [
-                  {
-                    "displayName": "validated",
-                    "value": "validated"
-                  },
-                  {
-                    "displayName": "published",
-                    "value": "published"
-                  },
-                  {
-                    "displayName": "refused",
-                    "value": "refused"
-                  }
-                ],
-                "otherValuesAllowed": false
-              }
-            }
-          }
-        },
-        "executedAt": {
-          "displayName": "ExecutedAt",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "timestamp"
-          },
-          "typeClasses": []
-        }
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
+      "dataType": {
+        "type": "string"
       },
-      "operations": [
-        {
-          "type": "createObject",
-          "objectTypeApiName": "IpnsRefreshRun"
-        }
-      ],
-      "status": "ACTIVE"
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
+      "typeClasses": []
     },
-    "record-certificate-sync-run": {
-      "rid": "ri.action.record-certificate-sync-run",
-      "apiName": "record-certificate-sync-run",
-      "displayName": "Record Certificate Sync Run",
-      "description": "Record a TLS/DNS-01 renewal or cert-sync operation between Xavier and gad under VALIDATE_ONLY -> VALIDATE_AND_EXECUTE semantics.",
-      "parameters": {
-        "syncId": {
-          "displayName": "SyncId",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": []
-        },
-        "lineage": {
-          "displayName": "Lineage",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "type": "oneOf",
-                "options": [
-                  {
-                    "displayName": "yataverse-apps",
-                    "value": "yataverse-apps"
-                  },
-                  {
-                    "displayName": "kaisya-domains",
-                    "value": "kaisya-domains"
-                  },
-                  {
-                    "displayName": "ipfs.yataverse.com",
-                    "value": "ipfs.yataverse.com"
-                  }
-                ],
-                "otherValuesAllowed": false
-              }
-            }
-          }
-        },
-        "operationKind": {
-          "displayName": "OperationKind",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "type": "oneOf",
-                "options": [
-                  {
-                    "displayName": "dns01-auth",
-                    "value": "dns01-auth"
-                  },
-                  {
-                    "displayName": "dns01-cleanup",
-                    "value": "dns01-cleanup"
-                  },
-                  {
-                    "displayName": "push-to-gad",
-                    "value": "push-to-gad"
-                  },
-                  {
-                    "displayName": "receive-on-gad",
-                    "value": "receive-on-gad"
-                  },
-                  {
-                    "displayName": "renew-public-https",
-                    "value": "renew-public-https"
-                  }
-                ],
-                "otherValuesAllowed": false
-              }
-            }
-          }
-        },
-        "sourceHost": {
-          "displayName": "SourceHost",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": []
-        },
-        "targetHost": {
-          "displayName": "TargetHost",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": []
-        },
-        "certNotAfter": {
-          "displayName": "CertNotAfter",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": []
-        },
-        "executionMode": {
-          "displayName": "ExecutionMode",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "type": "oneOf",
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false
-              }
-            }
-          }
-        },
-        "outcome": {
-          "displayName": "Outcome",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "type": "oneOf",
-                "options": [
-                  {
-                    "displayName": "validated",
-                    "value": "validated"
-                  },
-                  {
-                    "displayName": "installed",
-                    "value": "installed"
-                  },
-                  {
-                    "displayName": "unchanged",
-                    "value": "unchanged"
-                  },
-                  {
-                    "displayName": "restored-previous",
-                    "value": "restored-previous"
-                  },
-                  {
-                    "displayName": "refused",
-                    "value": "refused"
-                  }
-                ],
-                "otherValuesAllowed": false
-              }
-            }
-          }
-        },
-        "executedAt": {
-          "displayName": "ExecutedAt",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "timestamp"
-          },
-          "typeClasses": []
-        }
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
+      "dataType": {
+        "type": "string"
       },
-      "operations": [
-        {
-          "type": "createObject",
-          "objectTypeApiName": "CertificateSyncRun"
-        }
-      ],
-      "status": "ACTIVE"
-    },
-    "apply-nginx-ingest-profile": {
-      "rid": "ri.action.apply-nginx-ingest-profile",
-      "apiName": "apply-nginx-ingest-profile",
-      "displayName": "Apply Nginx Ingest Profile",
-      "description": "Validate or apply a block-ingest nginx profile under VALIDATE_ONLY -> VALIDATE_AND_EXECUTE semantics.",
-      "parameters": {
-        "profileId": {
-          "displayName": "ProfileId",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": []
-        },
-        "hostname": {
-          "displayName": "Hostname",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": []
-        },
-        "targetNode": {
-          "displayName": "TargetNode",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": []
-        },
-        "configDir": {
-          "displayName": "ConfigDir",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": []
-        },
-        "healthUrl": {
-          "displayName": "HealthUrl",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": []
-        },
-        "tlsEnabled": {
-          "displayName": "TlsEnabled",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "boolean"
-          },
-          "typeClasses": []
-        },
-        "executionMode": {
-          "displayName": "ExecutionMode",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "type": "oneOf",
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false
-              }
-            }
-          }
-        },
-        "status": {
-          "displayName": "Status",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "type": "oneOf",
-                "options": [
-                  {
-                    "displayName": "validated",
-                    "value": "validated"
-                  },
-                  {
-                    "displayName": "installed",
-                    "value": "installed"
-                  },
-                  {
-                    "displayName": "reloaded",
-                    "value": "reloaded"
-                  },
-                  {
-                    "displayName": "refused",
-                    "value": "refused"
-                  }
-                ],
-                "otherValuesAllowed": false
-              }
-            }
-          }
-        },
-        "updatedAt": {
-          "displayName": "UpdatedAt",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "timestamp"
-          },
-          "typeClasses": []
-        }
-      },
-      "operations": [
-        {
-          "type": "createObject",
-          "objectTypeApiName": "NginxIngestProfile"
-        }
-      ],
-      "status": "ACTIVE"
-    },
-    "record-operation-receipt": {
-      "rid": "ri.action.record-operation-receipt",
-      "apiName": "record-operation-receipt",
-      "displayName": "Record Operation Receipt",
-      "description": "Record an immutable OperationReceipt capturing VALIDATE_ONLY dry-run digest and execution outcome.",
-      "parameters": {
-        "receiptId": {
-          "displayName": "ReceiptId",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": []
-        },
-        "operationType": {
-          "displayName": "OperationType",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "type": "oneOf",
-                "options": [
-                  {
-                    "displayName": "distribution-release",
-                    "value": "distribution-release"
-                  },
-                  {
-                    "displayName": "ipns-refresh",
-                    "value": "ipns-refresh"
-                  },
-                  {
-                    "displayName": "certificate-sync",
-                    "value": "certificate-sync"
-                  },
-                  {
-                    "displayName": "nginx-ingest",
-                    "value": "nginx-ingest"
-                  },
-                  {
-                    "displayName": "service-evidence-build",
-                    "value": "service-evidence-build"
-                  }
-                ],
-                "otherValuesAllowed": false
-              }
-            }
-          }
-        },
-        "subjectId": {
-          "displayName": "SubjectId",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": []
-        },
-        "executionMode": {
-          "displayName": "ExecutionMode",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "type": "oneOf",
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false
-              }
-            }
-          }
-        },
-        "validatedFirst": {
-          "displayName": "ValidatedFirst",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "boolean"
-          },
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "displayName": "ValidationDigest",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": []
-        },
-        "status": {
-          "displayName": "Status",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "type": "oneOf",
-                "options": [
-                  {
-                    "displayName": "validated",
-                    "value": "validated"
-                  },
-                  {
-                    "displayName": "executed",
-                    "value": "executed"
-                  },
-                  {
-                    "displayName": "refused",
-                    "value": "refused"
-                  }
-                ],
-                "otherValuesAllowed": false
-              }
-            }
-          }
-        },
-        "summary": {
-          "displayName": "Summary",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "string"
-          },
-          "typeClasses": []
-        },
-        "recordedAt": {
-          "displayName": "RecordedAt",
-          "description": "",
-          "required": true,
-          "dataType": {
-            "type": "timestamp"
-          },
-          "typeClasses": []
-        }
-      },
-      "operations": [
-        {
-          "type": "createObject",
-          "objectTypeApiName": "OperationReceipt"
-        }
-      ],
-      "status": "ACTIVE"
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
+      "typeClasses": []
     }
-  },
-  "actionTypesFullMetadata": {},
-  "ontology": {
-    "apiName": "yataverse-distribution",
-    "rid": "ri.ontology.yataverse.ontology.yataverse-distribution",
-    "displayName": "Yataverse Distribution Ontology",
-    "description": "Palantir Foundry OSDK ontology for Yataverse distribution releases, IPNS refreshes, certificate sync runs, nginx ingest profiles, and operation receipts."
   },
   "valueTypes": {}
 }
