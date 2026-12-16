@@ -2,6 +2,10 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { IpnsRefreshRun } from './IpnsRefreshRun.js';
+import type { LakeEpoch } from './LakeEpoch.js';
+import type { P2pDeliveryPath } from './P2pDeliveryPath.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,20 +21,39 @@ import type {
 
 export namespace DistributionRelease {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'cid'
+    | 'createdAt'
+    | 'egressPermitted'
+    | 'epochId'
     | 'executionMode'
+    | 'governanceStatus'
     | 'inventorySha256'
+    | 'ontologyVerificationState'
     | 'recordedAt'
     | 'releaseId'
     | 'replicationFactor'
     | 'replicaZones'
-    | 'status';
+    | 'repositoryAnchorId'
+    | 'status'
+    | 'updatedAt'
+    | 'validationDigest';
 
   export interface Links {
-    readonly ipnsRefreshRuns: IpnsRefreshRun.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly containingEpoch: $SingleLinkAccessor<LakeEpoch>;
+    readonly deliveryPaths: P2pDeliveryPath.ObjectSet;
+    readonly refreshRuns: IpnsRefreshRun.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -40,15 +63,45 @@ export namespace DistributionRelease {
     /**
      *   property status: active
      *
+     *   display name: 'CreatedAt'
+     */
+    readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EgressPermitted'
+     */
+    readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EpochId'
+     */
+    readonly epochId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
+     *   display name: 'GovernanceStatus'
+     */
+    readonly governanceStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'InventorySha256'
      */
     readonly inventorySha256: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -76,9 +129,27 @@ export namespace DistributionRelease {
     /**
      *   property status: active
      *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'Status'
      */
     readonly status: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'UpdatedAt'
+     */
+    readonly updatedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ValidationDigest'
+     */
+    readonly validationDigest: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -109,7 +180,7 @@ export interface DistributionRelease extends $ObjectTypeDefinition {
     strictProps: DistributionRelease.StrictProps;
     requiredProps: 'releaseId';
     apiName: 'DistributionRelease';
-    description: undefined;
+    description: 'A planned replication release for a CID across geo-zones, carrying inventory hash and replica placement decisions.';
     displayName: 'Distribution Release';
     icon: {
       type: 'blueprint';
@@ -117,15 +188,29 @@ export interface DistributionRelease extends $ObjectTypeDefinition {
       name: 'cube';
     };
     implements: [];
-    interfaceMap: {};
-    inverseInterfaceMap: {};
+    interfaceMap: {
+      'gov.DomainGovernedArtifact': {};
+    };
+    inverseInterfaceMap: {
+      'gov.DomainGovernedArtifact': {};
+    };
     links: {
-      ipnsRefreshRuns: $ObjectMetadata.Link<IpnsRefreshRun, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      containingEpoch: $ObjectMetadata.Link<LakeEpoch, false>;
+      deliveryPaths: $ObjectMetadata.Link<P2pDeliveryPath, true>;
+      refreshRuns: $ObjectMetadata.Link<IpnsRefreshRun, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'releaseId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -135,15 +220,45 @@ export interface DistributionRelease extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CreatedAt'
+       */
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EgressPermitted'
+       */
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EpochId'
+       */
+      epochId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
+       *   display name: 'GovernanceStatus'
+       */
+      governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'InventorySha256'
        */
       inventorySha256: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -171,13 +286,31 @@ export interface DistributionRelease extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'Status'
        */
       status: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'UpdatedAt'
+       */
+      updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ValidationDigest'
+       */
+      validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.DistributionRelease';
     status: 'ACTIVE';
-    titleProperty: 'cid';
+    titleProperty: 'releaseId';
     type: 'object';
     visibility: undefined;
   };

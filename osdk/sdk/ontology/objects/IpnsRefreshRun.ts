@@ -17,23 +17,34 @@ import type {
 
 export namespace IpnsRefreshRun {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'cid'
-    | 'executedAt'
+    | 'createdAt'
+    | 'egressPermitted'
     | 'executionMode'
+    | 'governanceStatus'
     | 'ipnsName'
     | 'keyName'
     | 'networkSequence'
-    | 'outcome'
+    | 'ontologyVerificationState'
     | 'publishedSequence'
     | 'releaseId'
-    | 'resolvedTarget'
-    | 'runId';
+    | 'repositoryAnchorId'
+    | 'runId'
+    | 'updatedAt'
+    | 'validationDigest';
 
   export interface Links {
-    readonly release: $SingleLinkAccessor<DistributionRelease>;
+    readonly triggeringRelease: $SingleLinkAccessor<DistributionRelease>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -43,15 +54,27 @@ export namespace IpnsRefreshRun {
     /**
      *   property status: active
      *
-     *   display name: 'ExecutedAt'
+     *   display name: 'CreatedAt'
      */
-    readonly executedAt: $PropType['timestamp'] | undefined;
+    readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EgressPermitted'
+     */
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'GovernanceStatus'
+     */
+    readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -73,9 +96,9 @@ export namespace IpnsRefreshRun {
     /**
      *   property status: active
      *
-     *   display name: 'Outcome'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly outcome: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -91,15 +114,27 @@ export namespace IpnsRefreshRun {
     /**
      *   property status: active
      *
-     *   display name: 'ResolvedTarget'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly resolvedTarget: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'RunId'
      */
     readonly runId: $PropType['string'];
+    /**
+     *   property status: active
+     *
+     *   display name: 'UpdatedAt'
+     */
+    readonly updatedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ValidationDigest'
+     */
+    readonly validationDigest: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -130,7 +165,7 @@ export interface IpnsRefreshRun extends $ObjectTypeDefinition {
     strictProps: IpnsRefreshRun.StrictProps;
     requiredProps: 'runId';
     apiName: 'IpnsRefreshRun';
-    description: undefined;
+    description: 'A single execution of the IPNS record refresh pipeline for a named key, tracking sequence and resolution outcome.';
     displayName: 'IPNS Refresh Run';
     icon: {
       type: 'blueprint';
@@ -138,15 +173,25 @@ export interface IpnsRefreshRun extends $ObjectTypeDefinition {
       name: 'cube';
     };
     implements: [];
-    interfaceMap: {};
-    inverseInterfaceMap: {};
+    interfaceMap: {
+      'gov.DomainGovernedArtifact': {};
+    };
+    inverseInterfaceMap: {
+      'gov.DomainGovernedArtifact': {};
+    };
     links: {
-      release: $ObjectMetadata.Link<DistributionRelease, false>;
+      triggeringRelease: $ObjectMetadata.Link<DistributionRelease, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'runId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -156,15 +201,27 @@ export interface IpnsRefreshRun extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ExecutedAt'
+       *   display name: 'CreatedAt'
        */
-      executedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EgressPermitted'
+       */
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'GovernanceStatus'
+       */
+      governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -186,9 +243,9 @@ export interface IpnsRefreshRun extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Outcome'
+       *   display name: 'OntologyVerificationState'
        */
-      outcome: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,19 +261,31 @@ export interface IpnsRefreshRun extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ResolvedTarget'
+       *   display name: 'RepositoryAnchorId'
        */
-      resolvedTarget: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'RunId'
        */
       runId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'UpdatedAt'
+       */
+      updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ValidationDigest'
+       */
+      validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.IpnsRefreshRun';
     status: 'ACTIVE';
-    titleProperty: 'ipnsName';
+    titleProperty: 'runId';
     type: 'object';
     visibility: undefined;
   };

@@ -1,0 +1,142 @@
+; Pure Kotoba S-form Companion Ontology for network-awai/app-itonami-yataverse-distribution
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology network.awai.yataversedistribution.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
+  (:authority "network-awai/app-itonami-yataverse-distribution")
+  (:iri-base "https://itonami.cloud/ns/yataverse-distribution#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
+
+  (class :yataverse-distribution/DistributionRelease
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :yataverse-distribution/releaseId)
+    (:required [:yataverse-distribution/releaseId :yataverse-distribution/cid :yataverse-distribution/inventorySha256 :yataverse-distribution/replicationFactor :yataverse-distribution/replicaZones :yataverse-distribution/status :yataverse-distribution/recordedAt :yataverse-distribution/epochId])
+    (:invariant "Every DistributionRelease must have replicationFactor >= 1 and a non-empty replicaZones list.")
+    (:meaning "Plans WHERE CID replicas live across geo-zones based on inventory and latency constraints."))
+
+  (class :yataverse-distribution/IpnsRefreshRun
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :yataverse-distribution/runId)
+    (:required [:yataverse-distribution/runId :yataverse-distribution/releaseId :yataverse-distribution/ipnsName :yataverse-distribution/keyName :yataverse-distribution/cid :yataverse-distribution/networkSequence :yataverse-distribution/publishedSequence])
+    (:invariant "A P2pDeliveryPath must reference a valid bridgeNode that is reachable via the p2p mesh.")
+    (:meaning "Bridges the replication plan into p2p exchange semantics (gossip/bitswap) for delivery over the yataverse zone."))
+
+  (class :yataverse-distribution/CertificateSyncRun
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :yataverse-distribution/syncRunId)
+    (:required [:yataverse-distribution/syncRunId :yataverse-distribution/sourceEndpoint :yataverse-distribution/targetEndpoint :yataverse-distribution/domainPattern :yataverse-distribution/syncStatus :yataverse-distribution/certFingerprint :yataverse-distribution/syncedAt :yataverse-distribution/epochId])
+    (:invariant "Epoch IDs are strictly monotonically increasing; no epoch may be activated before its predecessor.")
+    (:meaning "Manages the monotonic epoch lifecycle ensuring delta-read and leaf-verification consistency."))
+
+  (class :yataverse-distribution/LakeEpoch
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :yataverse-distribution/epochId)
+    (:required [:yataverse-distribution/epochId :yataverse-distribution/manifestPath :yataverse-distribution/blockCount :yataverse-distribution/inventoryHash :yataverse-distribution/deltaBlocks :yataverse-distribution/activatedAt])
+    (:invariant "CertificateSyncRun.certFingerprint must match the source endpoint's current certificate fingerprint at sync time.")
+    (:meaning "Handles TLS certificate synchronization between Xavier and GAD endpoints for public gateway domains."))
+
+  (class :yataverse-distribution/P2pDeliveryPath
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :yataverse-distribution/pathId)
+    (:required [:yataverse-distribution/pathId :yataverse-distribution/cid :yataverse-distribution/originZone :yataverse-distribution/bridgeNode :yataverse-distribution/consumerZone :yataverse-distribution/deliveryLatencyMs :yataverse-distribution/verified :yataverse-distribution/releaseId])
+    (:invariant "A GraphHeadMirror.headCid must be a valid CID reachable from the source node's DAG.")
+    (:meaning "Maintains DAG head consistency across nodes by mirroring graph-head state for p2p retrieval."))
+
+  (class :yataverse-distribution/GraphHeadMirror
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :yataverse-distribution/mirrorId)
+    (:required [:yataverse-distribution/mirrorId :yataverse-distribution/sourceNode :yataverse-distribution/targetNode :yataverse-distribution/headCid :yataverse-distribution/syncedBlocks :yataverse-distribution/mirrorStatus :yataverse-distribution/lastSyncedAt :yataverse-distribution/pathId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "Tracks a graph-head mirror operation syncing DAG head state between primary and secondary nodes."))
+
+  (relation :yataverse-distribution/releaseTriggersRefresh
+    (:from :yataverse-distribution/DistributionRelease)
+    (:to :yataverse-distribution/IpnsRefreshRun)
+    (:foreign-key :yataverse-distribution/releaseId))
+
+  (relation :yataverse-distribution/epochContainsRelease
+    (:from :yataverse-distribution/LakeEpoch)
+    (:to :yataverse-distribution/DistributionRelease)
+    (:foreign-key :yataverse-distribution/epochId))
+
+  (relation :yataverse-distribution/releaseDefinesPath
+    (:from :yataverse-distribution/DistributionRelease)
+    (:to :yataverse-distribution/P2pDeliveryPath)
+    (:foreign-key :yataverse-distribution/releaseId))
+
+  (relation :yataverse-distribution/pathMirrorsGraphHead
+    (:from :yataverse-distribution/P2pDeliveryPath)
+    (:to :yataverse-distribution/GraphHeadMirror)
+    (:foreign-key :yataverse-distribution/pathId))
+
+  (relation :yataverse-distribution/epochSyncsCertificates
+    (:from :yataverse-distribution/LakeEpoch)
+    (:to :yataverse-distribution/CertificateSyncRun)
+    (:foreign-key :yataverse-distribution/epochId))
+
+  (cross-relation :yataverse-distribution/yataverseDistributionToRepositoryAnchor
+    (:from :yataverse-distribution/DistributionRelease)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :yataverse-distribution/repositoryAnchorId))
+
+  (cross-relation :yataverse-distribution/yataverseDistributionToCanonicalParent
+    (:from :yataverse-distribution/DistributionRelease)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :yataverse-distribution/canonicalTargetId))
+
+  (action :yataverse-distribution/create-distribution-release
+    (:target :yataverse-distribution/DistributionRelease)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new distribution release for a given CID with replica zone planning."))
+
+  (action :yataverse-distribution/execute-ipns-refresh
+    (:target :yataverse-distribution/IpnsRefreshRun)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Triggers an IPNS record refresh for the specified key and updates the run outcome."))
+
+  (action :yataverse-distribution/activate-lake-epoch
+    (:target :yataverse-distribution/LakeEpoch)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Activates a new lake epoch, computing delta blocks and inventory hash."))
+
+  (action :yataverse-distribution/verify-delivery-path
+    (:target :yataverse-distribution/P2pDeliveryPath)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Runs leaf verification on a delivery path and marks it verified or failed."))
+
+  (action :yataverse-distribution/sync-certificate
+    (:target :yataverse-distribution/CertificateSyncRun)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiates a certificate sync between source and target endpoints."))
+
+  (action :yataverse-distribution/reconcile-graph-head
+    (:target :yataverse-distribution/GraphHeadMirror)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Triggers a graph-head reconciliation between source and target nodes."))
+
+)

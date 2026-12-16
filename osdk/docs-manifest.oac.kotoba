@@ -1,0 +1,60 @@
+; Markdown Documentation OaC Manifest for network-awai/app-itonami-yataverse-distribution
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology network.awai.yataversedistribution.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "network-awai/app-itonami-yataverse-distribution")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 8)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "AGENTS.md")
+    (:md/role :doc)
+    (:md/bytes 1692)
+    (:md/sha256 "48720709a31441c11ba77117cc7ddd46f88356dff5593b373f2c9cb929891eb6"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 123358)
+    (:md/sha256 "bb48fae20b29c2efccd1c588003673a4a29a49416a8d912cffcce6a4fadcf5f4"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "deploy/README-inventory-rollover.md")
+    (:md/role :doc)
+    (:md/bytes 6125)
+    (:md/sha256 "85d63df720de031b99fd4527d789b5a8c17d07293aaca09562f55097ce420b46"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "docs/AWAI-465-MANUAL-RENEWAL.md")
+    (:md/role :doc)
+    (:md/bytes 20252)
+    (:md/sha256 "942a26fc42dc71f1472bd6570a72ea8dae9171c4077cd80499beeb0ef374a1b5"))
+
+  (instance :gov/DocumentationArtifact :md/doc-5
+    (:md/path "docs/JUN-228-DISTRIBUTED-READER-20261101.md")
+    (:md/role :doc)
+    (:md/bytes 13550)
+    (:md/sha256 "8af9e1734f6a6fa268e30ef7814e051e8d98f9bc9c2433abe141d1923670327a"))
+
+  (instance :gov/DocumentationArtifact :md/doc-6
+    (:md/path "docs/service-evidence-amu.md")
+    (:md/role :doc)
+    (:md/bytes 2154)
+    (:md/sha256 "931ec06f2449fd10e31b69dac225fb41c9a7d479e560a1d890bedb6220bb1930"))
+
+  (instance :gov/DocumentationArtifact :md/doc-7
+    (:md/path "hermes/README.md")
+    (:md/role :readme)
+    (:md/bytes 3469)
+    (:md/sha256 "cc3f0620b9fd49b7bd84b4f997b978944f382900cbf1889f4a897a1ca2033839"))
+
+  (instance :gov/DocumentationArtifact :md/doc-8
+    (:md/path "hermes/profiles/yataverse-storage-research/SOUL.md")
+    (:md/role :doc)
+    (:md/bytes 4595)
+    (:md/sha256 "e7d2bd34762ea7de2148b7d6df55b14ba7715982eaea1260b75db47aac790ae0"))
+
+)

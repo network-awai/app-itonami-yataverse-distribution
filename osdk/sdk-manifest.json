@@ -1,0 +1,98 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.network-awai-app-itonami-yataverse-distribution-v1",
+  "ontologyApiName": "networkAwaiAppItonamiYataverseDistribution",
+  "ontologySha256": "adc1ac47012a80d6028c3c5ba925aa0e294865db3db6feb1fe0cefd6914d849c",
+  "ontologyMetadataSha256": "3da3b84e0021d0d1e38ab184a85b66eb75466ff40473d08f356f93fa622a193f",
+  "sdkTreeSha256": "818318f328aa2ba13551f4405d37afe768146b5085383b23400157495d2f9d3e",
+  "fileCount": 22,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "e1fe0db2e2b5c154dfb59040e777cea871d7c9f37e34ce6ffb143d31e2bbb287"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "3109c21934772ff56eeb89f2a10e227226acda244975716590dd3627607b19f2"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "b5f1856c3a827513eb1a8d55b23137ca6a9cd538250b6f6c783a047b063a926e"
+    },
+    {
+      "path": "sdk/ontology/actions/activateLakeEpoch.ts",
+      "sha256": "cf15cea0423684fdf4325322820683e3fdce5c6d88926d58f08e744a62f4707d"
+    },
+    {
+      "path": "sdk/ontology/actions/createDistributionRelease.ts",
+      "sha256": "ea0a923a0f822b0cabe4a8d4c459c191d9f7e55fa9db7013b6553c9698d5b5b8"
+    },
+    {
+      "path": "sdk/ontology/actions/executeIpnsRefresh.ts",
+      "sha256": "6cb9f0ddff1128bab349c08ab0690d0c458135e7ee59277c6dcb929a5c293fdf"
+    },
+    {
+      "path": "sdk/ontology/actions/reconcileGraphHead.ts",
+      "sha256": "8211575896675be28f6a0b4c6ec346c870c89276207c0e941b7bc35ddb517cea"
+    },
+    {
+      "path": "sdk/ontology/actions/syncCertificate.ts",
+      "sha256": "2a51500741c90cdb6699be3e2ee544cd49004c88c739859d373ec8fd23249b09"
+    },
+    {
+      "path": "sdk/ontology/actions/verifyDeliveryPath.ts",
+      "sha256": "e3b942d2590f02147c98e6bef923ec04ccd91c8e87e9afd2af05a2d13a3fe893"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "ac53fde8353c9801d02af7d3d3bfeb11ad11ae20d715e847a3bde7fb8a24ea8b"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "695a81ae21c7ed18c08a80531b4155ddb246034fd7e61a7ca08e9b70e4a35579"
+    },
+    {
+      "path": "sdk/ontology/objects/CertificateSyncRun.ts",
+      "sha256": "34006951a99460049c1ed88261c0fcad4c4cf3f504ed98c8ab77596981c38baa"
+    },
+    {
+      "path": "sdk/ontology/objects/DistributionRelease.ts",
+      "sha256": "1d98dfe3c562d0a2929f6089e06e2fde08b7fe0a3682278113541044665a96a3"
+    },
+    {
+      "path": "sdk/ontology/objects/GraphHeadMirror.ts",
+      "sha256": "8fd2b20a401840677c2b8214e9a4c8ceeab6374055398c3b5fb1f504d2e4f46a"
+    },
+    {
+      "path": "sdk/ontology/objects/IpnsRefreshRun.ts",
+      "sha256": "b4a46fb9aecba38553048dd5a24f3c5214b1788241804707144638babe6d3d53"
+    },
+    {
+      "path": "sdk/ontology/objects/LakeEpoch.ts",
+      "sha256": "1039eb9b133bebc3bfb6a803926aacaf4e26491db26156af358b2ea80ecde27c"
+    },
+    {
+      "path": "sdk/ontology/objects/P2pDeliveryPath.ts",
+      "sha256": "b41f17e6193577b1f2f2bb26d4eb25717249a5e3d92206163a4a8d4eaf960444"
+    },
+    {
+      "path": "sdk/ontology/objects/RepositoryAnchor.ts",
+      "sha256": "d42198f1ae5e197f17c1eaed9e40641aa40cb20ee2624ff3f5691fda27c3e58c"
+    },
+    {
+      "path": "sdk/ontology/objects/SekaiShushuDomain.ts",
+      "sha256": "052af42f1fc4a41e09bf3cb30b5a5d52ce0359d0e3f365a9e22f3f9b275c552a"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

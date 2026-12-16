@@ -1,6 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
+import type { LakeEpoch } from './LakeEpoch.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,31 +17,65 @@ import type {
 
 export namespace CertificateSyncRun {
   export type PropertyKeys =
-    | 'certNotAfter'
-    | 'executedAt'
+    | 'canonicalTargetId'
+    | 'certFingerprint'
+    | 'createdAt'
+    | 'domainPattern'
+    | 'egressPermitted'
+    | 'epochId'
     | 'executionMode'
-    | 'lineage'
-    | 'operationKind'
-    | 'outcome'
-    | 'sourceHost'
-    | 'syncId'
-    | 'targetHost';
+    | 'governanceStatus'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'sourceEndpoint'
+    | 'syncedAt'
+    | 'syncRunId'
+    | 'syncStatus'
+    | 'targetEndpoint'
+    | 'updatedAt'
+    | 'validationDigest';
 
-  export type Links = {};
+  export interface Links {
+    readonly syncingEpoch: $SingleLinkAccessor<LakeEpoch>;
+  }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CertNotAfter'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly certNotAfter: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ExecutedAt'
+     *   display name: 'CertFingerprint'
      */
-    readonly executedAt: $PropType['timestamp'] | undefined;
+    readonly certFingerprint: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CreatedAt'
+     */
+    readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DomainPattern'
+     */
+    readonly domainPattern: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EgressPermitted'
+     */
+    readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EpochId'
+     */
+    readonly epochId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -50,39 +85,63 @@ export namespace CertificateSyncRun {
     /**
      *   property status: active
      *
-     *   display name: 'Lineage'
+     *   display name: 'GovernanceStatus'
      */
-    readonly lineage: $PropType['string'] | undefined;
+    readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OperationKind'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly operationKind: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Outcome'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly outcome: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SourceHost'
+     *   display name: 'SourceEndpoint'
      */
-    readonly sourceHost: $PropType['string'] | undefined;
+    readonly sourceEndpoint: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SyncId'
+     *   display name: 'SyncedAt'
      */
-    readonly syncId: $PropType['string'];
+    readonly syncedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TargetHost'
+     *   display name: 'SyncRunId'
      */
-    readonly targetHost: $PropType['string'] | undefined;
+    readonly syncRunId: $PropType['string'];
+    /**
+     *   property status: active
+     *
+     *   display name: 'SyncStatus'
+     */
+    readonly syncStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetEndpoint'
+     */
+    readonly targetEndpoint: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'UpdatedAt'
+     */
+    readonly updatedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ValidationDigest'
+     */
+    readonly validationDigest: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -104,16 +163,16 @@ export interface CertificateSyncRun extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'CertificateSyncRun';
-  primaryKeyApiName: 'syncId';
+  primaryKeyApiName: 'syncRunId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: CertificateSyncRun.ObjectSet;
     props: CertificateSyncRun.Props;
     linksType: CertificateSyncRun.Links;
     strictProps: CertificateSyncRun.StrictProps;
-    requiredProps: 'syncId';
+    requiredProps: 'syncRunId';
     apiName: 'CertificateSyncRun';
-    description: undefined;
+    description: 'Tracks a TLS certificate synchronization event between Xavier and GAD endpoints for public apps or lake gateways.';
     displayName: 'Certificate Sync Run';
     icon: {
       type: 'blueprint';
@@ -121,25 +180,55 @@ export interface CertificateSyncRun extends $ObjectTypeDefinition {
       name: 'cube';
     };
     implements: [];
-    interfaceMap: {};
-    inverseInterfaceMap: {};
-    links: {};
+    interfaceMap: {
+      'gov.DomainGovernedArtifact': {};
+    };
+    inverseInterfaceMap: {
+      'gov.DomainGovernedArtifact': {};
+    };
+    links: {
+      syncingEpoch: $ObjectMetadata.Link<LakeEpoch, false>;
+    };
     pluralDisplayName: '';
-    primaryKeyApiName: 'syncId';
+    primaryKeyApiName: 'syncRunId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CertNotAfter'
+       *   display name: 'CanonicalTargetId'
        */
-      certNotAfter: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ExecutedAt'
+       *   display name: 'CertFingerprint'
        */
-      executedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      certFingerprint: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CreatedAt'
+       */
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DomainPattern'
+       */
+      domainPattern: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EgressPermitted'
+       */
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EpochId'
+       */
+      epochId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -149,43 +238,67 @@ export interface CertificateSyncRun extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Lineage'
+       *   display name: 'GovernanceStatus'
        */
-      lineage: $PropertyDef<'string', 'nullable', 'single'>;
+      governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OperationKind'
+       *   display name: 'OntologyVerificationState'
        */
-      operationKind: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Outcome'
+       *   display name: 'RepositoryAnchorId'
        */
-      outcome: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SourceHost'
+       *   display name: 'SourceEndpoint'
        */
-      sourceHost: $PropertyDef<'string', 'nullable', 'single'>;
+      sourceEndpoint: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SyncId'
+       *   display name: 'SyncedAt'
        */
-      syncId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      syncedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TargetHost'
+       *   display name: 'SyncRunId'
        */
-      targetHost: $PropertyDef<'string', 'nullable', 'single'>;
+      syncRunId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SyncStatus'
+       */
+      syncStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetEndpoint'
+       */
+      targetEndpoint: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'UpdatedAt'
+       */
+      updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ValidationDigest'
+       */
+      validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.CertificateSyncRun';
     status: 'ACTIVE';
-    titleProperty: 'lineage';
+    titleProperty: 'syncRunId';
     type: 'object';
     visibility: undefined;
   };
@@ -195,7 +308,7 @@ export const CertificateSyncRun = {
   type: 'object',
   apiName: 'CertificateSyncRun',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'syncId',
+  primaryKeyApiName: 'syncRunId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.CertificateSyncRun',
