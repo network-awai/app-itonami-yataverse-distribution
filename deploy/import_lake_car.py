@@ -2,6 +2,7 @@
 """Import a bounded lake CAR and pin its inventory CIDs through one DAG root."""
 
 import argparse
+import base64
 import hashlib
 import json
 import os
@@ -18,8 +19,71 @@ CID = re.compile(r"(?:Qm[1-9A-HJ-NP-Za-km-z]{44}|b[a-z2-7]{20,200})\Z")
 SHA256 = re.compile(r"[0-9a-f]{64}\Z")
 
 
+BASE58 = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz"
+
+
 class ImportError(Exception):
     pass
+
+
+def cid_v1(cid):
+    """The binary CIDv1 of an inventory CID; a CIDv0 is dag-pb."""
+    if cid.startswith("Qm"):
+        number = 0
+        for character in cid:
+            number = number * 58 + BASE58.index(character)
+        return b"\x01\x70" + number.to_bytes(34, "big")
+    encoded = cid[1:].upper()
+    return base64.b32decode(encoded + "=" * (-len(encoded) % 8))
+
+
+def verify_car(path, rows):
+    """Refuse a CAR whose blocks are not exactly the selected inventory rows.
+
+    The CAR digest only says the file is the one the exporter wrote. Kubo would
+    store whatever blocks it holds, and fetch a missing one from the network.
+    """
+    expected = {cid_v1(row["cid"]): row["size"] for row in rows}
+    remaining = path.stat().st_size
+
+    with path.open("rb") as source:
+        def take(length):
+            nonlocal remaining
+            if length > remaining:
+                raise ImportError("CAR is truncated")
+            remaining -= length
+            return source.read(length)
+
+        def varint():
+            value = shift = 0
+            while shift <= 63:
+                byte = take(1)[0]
+                value |= (byte & 127) << shift
+                if byte < 128:
+                    return value
+                shift += 7
+            raise ImportError("CAR has an invalid length")
+
+        if not take(varint()).endswith(b"\x67version\x01"):
+            raise ImportError("CAR is not version 1")
+        while remaining:
+            section = varint()
+            # CIDv1 with a one- or two-byte codec and a 32-byte sha2-256 digest.
+            head = take(min(section, 3))
+            prefix = 5 if head[1:2] >= b"\x80" else 4
+            if section < prefix + 32:
+                raise ImportError("CAR has an invalid block")
+            head += take(prefix + 32 - 3)
+            if head[0] != 1 or head[prefix - 2:prefix] != b"\x12\x20":
+                raise ImportError("CAR has an unsupported block CID")
+            size = expected.pop(head, None)
+            if size is None:
+                raise ImportError("CAR holds a block outside the inventory range")
+            data = take(section - len(head))
+            if len(data) != size or hashlib.sha256(data).digest() != head[prefix:]:
+                raise ImportError("CAR block differs from its inventory CID or size")
+    if expected:
+        raise ImportError("CAR lacks %d inventory blocks" % len(expected))
 
 
 def digest_file(path):
@@ -83,6 +147,7 @@ def import_batch(args):
     car_size = args.car.stat().st_size
     if car_size < 1 or digest_file(args.car) != args.car_sha256:
         raise ImportError("CAR SHA-256 differs from export receipt")
+    verify_car(args.car, rows)
     if shutil.disk_usage(args.ipfs_path).free - 2 * car_size < args.min_free_bytes:
         raise ImportError("physical disk reserve would be crossed")
     env = verify_repo(str(args.ipfs_bin), args.ipfs_path)

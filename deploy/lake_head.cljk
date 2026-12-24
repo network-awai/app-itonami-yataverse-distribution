@@ -13,7 +13,12 @@
 ;;   node <release>/engine/cli.js \
 ;;     --classpath "<release>/inga/src:<release>/inga-node/src:<release>/storage/src:<release>/text/src:<release>/edn/src:<release>/bytes/src" \
 ;;     deploy/lake_head.cljk verify <score-witness-v5.edn> [--min=5]
-;;   ... deploy/lake_head.cljk submit <score-witness-v5.edn> <seq> <manifest-cid> [--min=5]
+;;   ... deploy/lake_head.cljk submit <score-witness-v5.edn> <seq> <manifest-cid> --manifest=FILE [--min=5]
+;;
+;; `submit` to yataverse/lake reads the manifest first: it must hash to the CID,
+;; be epoch <seq>, and name the proven head as its `prev`. The witnesses only
+;; order CIDs, so an old epoch's manifest submitted at a new seq would commit and
+;; leave a head that `resolve` refuses for good. Graph refs need no --manifest.
 ;;
 ;; Exit: 0 verified / submitted-and-verified; 1 refused (REFUSE line names the
 ;; reason, e.g. a different CID already holds that seq); 3 could not reach a
@@ -270,6 +275,43 @@
                                               (assoc r "writer" (:did writer) "sig" ((:sign writer) (writer-signing-text (:chain-id l) r)))
                                               r))}))})))
 
+(defn- raw-cid
+  "CIDv1, raw codec, sha2-256, base32: what `ipfs add --cid-version=1` gives a manifest."
+  [buf]
+  (let [data (js/Buffer.concat #js [(js/Buffer.from #js [1 0x55 0x12 0x20]) (-> (.createHash nc "sha256") (.update buf) (.digest))])
+        bits (apply str (map #(.padStart (.toString % 2) 8 "0") (array-seq data)))
+        bits (.padEnd bits (* 5 (js/Math.ceil (/ (count bits) 5))) "0")]
+    (apply str "b" (map #(nth "abcdefghijklmnopqrstuvwxyz234567" (js/parseInt (apply str %) 2)) (partition 5 bits)))))
+
+(defn manifest-refusal
+  "Pure. Why `buf` may not become epoch `seq'` on top of the proven `head`
+  ({:seq :cid}, nil before epoch 0), or nil when it may."
+  [buf seq' cid head]
+  (let [m (try (js->clj (js/JSON.parse (.toString buf "utf8"))) (catch :default _ nil))]
+    (cond
+      (not= cid (raw-cid buf)) (str "manifest file is not " cid)
+      (not= "yataverse-lake-manifest/v1" (get m "schema")) "not a lake manifest"
+      (not= seq' (get m "epoch")) (str "manifest is epoch " (get m "epoch") ", not " seq')
+      (and head (<= seq' (:seq head))) (str "head already at seq " (:seq head))
+      (not= seq' (if head (inc (:seq head)) 0)) (str "seq " seq' " does not follow the head")
+      (not= (get m "prev") (:cid head)) (str "manifest prev is not the head " (:cid head)))))
+
+(defn check-manifest!
+  "Read the head, then submit only a manifest that extends it."
+  [l seq' cid min-agree landed file submit]
+  (-> (if landed (landed! l landed) (verify! l min-agree))
+      (.then
+       (fn [[rs v]]
+         (let [head (when (= :verified (:status v)) (select-keys v [:seq :cid]))]
+           (cond
+             (not (contains? #{:verified :absent} (:status v))) (do (report [rs v]) (exit! 3))
+             ;; a rerun after a commit
+             (= head {:seq seq' :cid cid}) (do (report [rs v]) (exit! 0))
+             :else (if-let [why (manifest-refusal (.readFileSync fs file) seq' cid head)]
+                     (do (out "REFUSE" why) (exit! 1))
+                     (submit))))))
+      (.catch (fn [e] (out "UNMEASURED" (.-message e)) (exit! 3)))))
+
 (defn submit!
   "Submit and keep resubmitting (rotating witnesses) until the head at `seq'`
   is verified. A submission can be accepted into a mempool and still never be
@@ -446,6 +488,11 @@
     "submit" (let [seq' (js/parseInt a 10)]
                (when-not (and (nat-int? seq') (string? b) (re-matches #"baf[a-z2-7]{50,}" b))
                  (out "REFUSE usage: submit <ledger> <seq> <manifest-cid>") (exit! 1))
-               (submit! (ledger ledger-path) seq' b min-agree (flag "--landed" nil)))
+               (let [l (ledger ledger-path) landed (flag "--landed" nil) file (argv-flag "--manifest")
+                     go #(submit! l seq' b min-agree landed)]
+                 (cond
+                   (not= "yataverse/lake" ref-name) (go)
+                   file (check-manifest! l seq' b min-agree landed file go)
+                   :else (do (out "REFUSE submit to yataverse/lake needs --manifest=FILE") (exit! 1)))))
     "writer-did" (if writer (do (out (:did writer)) (exit! 0)) (do (out "REFUSE writer-did needs --writer-seed=FILE") (exit! 1)))
-    (do (out "REFUSE usage: verify <ledger> | submit <ledger> <seq> <cid>  [--ref=yataverse/graph/<cid>] [--writer-seed=FILE] [--writer-policy=FILE]") (exit! 1))))
+    (do (out "REFUSE usage: verify <ledger> | submit <ledger> <seq> <cid> --manifest=FILE  [--ref=yataverse/graph/<cid>] [--writer-seed=FILE] [--writer-policy=FILE]") (exit! 1))))
