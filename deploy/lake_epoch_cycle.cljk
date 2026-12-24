@@ -352,7 +352,8 @@
     (say (str "manifest " (get @s "manifest_cid")))))
 
 (defn step-submit [{:keys [c s] :as cyc}]
-  (let [[code out] (lake-head cyc ["submit" (get c "ledger") (str (get @s "epoch")) (get @s "manifest_cid")] 900)]
+  (let [[code out] (lake-head cyc ["submit" (get c "ledger") (str (get @s "epoch")) (get @s "manifest_cid")
+                                   (str "--manifest=" (p cyc (str "epoch-" (get @s "epoch") ".json")))] 900)]
     (when-not (zero? code)
       (throw ((if (= 1 code) refused unmeasured) (str "submit: " (tail out 200)))))
     (say (subs (last (str/split-lines (str/trim out))) 0 160))))

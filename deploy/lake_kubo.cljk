@@ -3,6 +3,7 @@
 ;;
 ;;   kubo!          run `ipfs ...` against one repository; refuse on failure
 ;;   verify-repo    the repository's own daemon answers (no block walk), -> env
+;;   verify-car     a CAR's blocks are exactly the selected inventory rows
 ;;   verified-root  the batch root Kubo returns is exactly the expected record
 ;;   batch-root     the dag-json record that pins a range of inventory CIDs
 ;;                  under one durable root (CAR roots are CIDv1; inventories
@@ -70,6 +71,58 @@
 (defn free-bytes [p] (let [s (.statfsSync fs p)] (* (.-bavail s) (.-bsize s))))
 
 (defn sha256-file [p] (-> (.createHash nc "sha256") (.update (.readFileSync fs p)) (.digest "hex")))
+
+(defn- b32-decode [s]
+  (let [alphabet "abcdefghijklmnopqrstuvwxyz234567" out #js []]
+    (loop [i 0 acc 0 bits 0]
+      (when (< i (count s))
+        (let [acc (bit-or (bit-shift-left (bit-and acc 0xff) 5) (str/index-of alphabet (subs s i (inc i)))) bits (+ bits 5)]
+          (if (>= bits 8)
+            (do (.push out (bit-and (bit-shift-right acc (- bits 8)) 0xff)) (recur (inc i) acc (- bits 8)))
+            (recur (inc i) acc bits)))))
+    (js/Buffer.from out)))
+
+(defn cid-v1-hex
+  "The binary CIDv1 of an inventory CID, as hex; a CIDv0 is dag-pb."
+  [cid]
+  (if (str/starts-with? cid "Qm")
+    (str "0170" (.toString (js/Buffer.from (g/b58-decode cid)) "hex"))
+    (.toString (b32-decode (subs cid 1)) "hex")))
+
+(defn verify-car
+  "Refuse a CAR whose blocks are not exactly the selected inventory rows. The
+   CAR digest only says the file is the one the exporter wrote; Kubo would store
+   whatever blocks it holds, and fetch a missing one from the network."
+  [car rows]
+  (let [buf (.readFileSync fs car) total (.-length buf)
+        expected (js/Map.)
+        varint (fn [at] (loop [i at value 0 scale 1]
+                          (when (or (>= i total) (> (- i at) 8)) (refuse "CAR has an invalid length"))
+                          (let [b (aget buf i) value (+ value (* (bit-and b 127) scale))]
+                            (if (< b 128) [value (inc i)] (recur (inc i) value (* scale 128))))))
+        section (fn [at] (let [[n start] (varint at)]
+                           (when (> n (- total start)) (refuse "CAR is truncated"))
+                           [start (+ start n)]))
+        [hs he] (section 0)]
+    (doseq [r rows] (.set expected (cid-v1-hex (get r "cid")) (get r "size")))
+    (when-not (str/ends-with? (.toString (.subarray buf hs he) "hex") "6776657273696f6e01") (refuse "CAR is not version 1"))
+    (loop [at he]
+      (when (< at total)
+        (let [[start end] (section at)
+              ;; CIDv1 with a one- or two-byte codec and a 32-byte sha2-256 digest
+              prefix (if (>= (aget buf (+ start 1)) 128) 5 4)
+              data (+ start prefix 32)]
+          (when (> data end) (refuse "CAR has an invalid block"))
+          (when-not (and (= 1 (aget buf start)) (= "1220" (.toString (.subarray buf (+ start prefix -2) (+ start prefix)) "hex")))
+            (refuse "CAR has an unsupported block CID"))
+          (let [cid (.toString (.subarray buf start data) "hex") size (.get expected cid)]
+            (when (nil? size) (refuse "CAR holds a block outside the inventory range"))
+            (.delete expected cid)
+            (when-not (and (= size (- end data))
+                           (= (subs cid (* 2 prefix)) (-> (.createHash nc "sha256") (.update (.subarray buf data end)) (.digest "hex"))))
+              (refuse "CAR block differs from its inventory CID or size")))
+          (recur end))))
+    (when (pos? (.-size expected)) (refuse (str "CAR lacks " (.-size expected) " inventory blocks")))))
 
 (defn write-receipt! [p record]
   (.mkdirSync fs (.dirname path p) #js {:recursive true})

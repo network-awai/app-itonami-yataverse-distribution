@@ -390,7 +390,8 @@ Replace the address if Xavier's private endpoint changes.
 
 On a destination node, copy the CAR and its export receipt, then import using
 the receipt's exact SHA-256. `import_lake_car.py` checks the dated inventory,
-CAR digest, repository identity and disk reserve. It imports blocks without
+CAR digest, repository identity and disk reserve, and refuses a CAR whose
+blocks are not exactly the selected inventory rows. It imports blocks without
 pinning the CAR header's normalized CIDv1 roots, then pins one DAG-CBOR root
 whose links use the original inventory CIDs. It confirms all selected CIDs are
 durably pinned before writing a receipt. The read API, audit and replicator
@@ -803,7 +804,7 @@ proofs or performs provider retrieval on a schedule.
 **`deploy/lake_head.cljk`** runs from a score-witness release and has three commands:
 
 - **`verify <ledger>`** reads `/committed?ref=yataverse/lake` from every witness. It checks each proof with `inga.commitment/verify-commitment`: the record is in the block, the certificate names that block, and the signatures come from the pinned keys. The head is believed only when at least 5 witnesses prove the same `(seq, cid)`.
-- **`submit <ledger> <seq> <cid>`** resubmits until the head is verified. On 2026-10-06 one submission was accepted and then never committed, so `submitted: true` is not treated as an outcome. If another CID already holds the seq, it refuses and names that CID.
+- **`submit <ledger> <seq> <cid> --manifest=FILE`** first refuses a manifest that does not hash to the CID, is not epoch `<seq>`, or does not name the proven head as `prev`, so an old epoch cannot return at an old or a new seq. It then resubmits until the head is verified. On 2026-10-06 one submission was accepted and then never committed, so `submitted: true` is not treated as an outcome. If another CID already holds the seq, it refuses and names that CID.
 - **`resolve <ledger> --rpc=… --out=FILE`** verifies the head, walks `prev` back to epoch 0 through a local Kubo node, and checks each inventory against its manifest's sha256 and row count.
 
 Exit codes are 0, 1 (`REFUSE` with a reason) and 3 (`UNMEASURED`). `verify` also exits 4 (`ABSENT`) when a quorum of reachable witnesses hold no record for the ref. That is not proof of absence; it only tells a new ref to start at seq 0, and `submit` still refuses a conflicting holder. `--ref=yataverse/graph/<cid>` selects a graph-head mirror ref (below). Any other ref is refused.
@@ -942,7 +943,7 @@ On the real 977-row delta, `manifest` rebuilt the committed `epoch-1.json` byte 
 5. Replicate the delta to two custodians on different WANs, and audit custody on both.
 6. `ipfs add` the delta inventory on both custodians; the CIDs must match.
 7. Run `lake_epoch.py manifest`, then `ipfs add` the manifest on both custodians; the CIDs must match.
-8. Run `lake_head.cljk submit <ledger> N <manifest-cid>`.
+8. Run `lake_head.cljk submit <ledger> N <manifest-cid> --manifest=epoch-N.json`.
 9. Run `lake_head.cljk bundle`, then update the directory's `lake_log`. The xavier publisher publishes network-aware.
 
 ## Epoch 2 (2026-10-07): the log catches up with the R2 listing

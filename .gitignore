@@ -11,3 +11,6 @@ osdk/schema-lock.json
 .agent-output/
 .shadow-cljs/
 .nbb/
+.wrangler/
+__pycache__/
+*.pyc

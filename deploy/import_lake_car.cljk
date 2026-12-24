@@ -26,6 +26,7 @@
         car-size (.-size (.statSync fs car))]
     (when (or (empty? cids) (some #(not (re-matches k/cid-re %)) cids)) (k/refuse "invalid selected CID"))
     (when (or (< car-size 1) (not= car-sha256 (k/sha256-file car))) (k/refuse "CAR SHA-256 differs from export receipt"))
+    (k/verify-car car rows)
     (when (< (- (k/free-bytes ipfs-path) (* 2 car-size)) min-free-bytes) (k/refuse "physical disk reserve would be crossed"))
     (let [env (k/verify-repo ipfs-bin ipfs-path)]
       (k/kubo! ipfs-bin env ["dag" "import" "--allow-big-block" "--pin-roots=false" "--fast-provide-root=false"
